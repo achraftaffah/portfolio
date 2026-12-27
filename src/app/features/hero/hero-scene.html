@@ -1,0 +1,27 @@
+<div class="scene-shell">
+  <div
+    class="scene-stage"
+    [class.is-dragging]="dragging()"
+    [class.is-hovering]="hovered() !== null"
+    (dblclick)="resetView()"
+  >
+    <canvas
+      #canvas
+      aria-label="Interactive 3D diagram of a three-tier Java and Spring Boot microservices architecture: API Gateway, Keycloak, Spring Boot, Kafka, Redis, PostgreSQL, and DICOM/PACS"
+      role="img"
+      (pointerdown)="onPointerDown($event)"
+      (pointermove)="onPointerMove($event)"
+      (pointerup)="onPointerUp($event)"
+      (pointercancel)="onPointerUp($event)"
+      (pointerleave)="onPointerLeave()"
+    ></canvas>
+  </div>
+
+  <div class="scene-foot">
+    <span class="scene-status">
+      <i class="status-dot" aria-hidden="true"></i>
+      <strong>{{ statusTitle() }}</strong>
+    </span>
+    <span class="scene-hint">{{ statusDetail() }}</span>
+  </div>
+</div>

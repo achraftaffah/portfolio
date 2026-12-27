@@ -1,6 +1,34 @@
 {
-  "name": "portfolio",
-  "version": "0.0.0",
+  "name": "achraf-taffah-backend-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio of Achraf Taffah — Java & Spring Boot Backend Engineer in Casablanca. Interactive 3D microservices hero, PostgreSQL N+1 performance lab, and live browser demos.",
+  "keywords": [
+    "achraf-taffah",
+    "java",
+    "spring-boot",
+    "spring-cloud",
+    "backend-engineer",
+    "microservices",
+    "postgresql",
+    "apache-kafka",
+    "angular",
+    "portfolio",
+    "casablanca",
+    "morocco"
+  ],
+  "author": {
+    "name": "Achraf Taffah",
+    "email": "taffahachraf184@gmail.com",
+    "url": "https://achraf-taffah-portfolio.netlify.app/"
+  },
+  "homepage": "https://achraf-taffah-portfolio.netlify.app/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/achraftaffah/portfolio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/achraftaffah/portfolio/issues"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

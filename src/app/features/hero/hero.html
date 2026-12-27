@@ -48,39 +48,8 @@
       </dl>
     </div>
 
-    <div class="hero-visual" aria-label="Java and Spring Boot code samples">
-      <div class="ide-window">
-        <div class="ide-top">
-          <div class="ide-tabs" role="tablist" aria-label="Source files">
-            @for (file of files; track file.name; let i = $index) {
-              <button
-                type="button"
-                role="tab"
-                [attr.aria-selected]="active() === i"
-                [tabIndex]="active() === i ? 0 : -1"
-                (click)="select(i)"
-                (keydown)="onTabKeydown($event, i)"
-              >
-                {{ file.name }}
-              </button>
-            }
-          </div>
-        </div>
-
-        <div class="ide-body" role="tabpanel" [attr.aria-label]="activeFile().name">
-          <pre class="ide-code"><code>@for (line of activeFile().lines; track active() + '-' + $index) {<span class="ln" [innerHTML]="line || '&nbsp;'"></span>}</code></pre>
-        </div>
-
-        <div class="ide-status">
-          <span class="ide-status-text"><i class="status-dot" aria-hidden="true"></i>{{ activeFile().status }}</span>
-          <span class="ide-meta">UTF-8 · Java 21</span>
-        </div>
-      </div>
-
-      <div class="hero-caption" aria-hidden="true">
-        <span><mat-icon svgIcon="shield" />4 / 4 components UP</span>
-        <span><mat-icon svgIcon="zap" />Idempotent &#64;Transactional → Kafka</span>
-      </div>
+    <div class="hero-visual">
+      <app-hero-scene />
     </div>
   </div>
 

@@ -1,35 +1,20 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { CODE_FILES, MARQUEE_STACK, PERSON } from '@core/data';
+import { MARQUEE_STACK, PERSON } from '@core/data';
+import { HeroScene } from './hero-scene';
 
 /**
- * Hero section: positioning, quick stats, CV link, tabbed code window
- * and a clean core-technology index strip.
+ * Hero section: positioning, quick stats, CV link, interactive 3D
+ * microservices architecture scene, and a core-technology index strip.
  */
 @Component({
   selector: 'app-hero',
-  imports: [MatIconModule],
+  imports: [MatIconModule, HeroScene],
   templateUrl: './hero.html',
-  styleUrls: ['./hero.css', './hero-code.css', './hero-marquee.css', './hero-responsive.css'],
+  styleUrls: ['./hero.css', './hero-marquee.css', './hero-responsive.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Hero {
   protected readonly person = PERSON;
-  protected readonly files = CODE_FILES;
-  protected readonly active = signal(0);
-  protected readonly activeFile = computed(() => this.files[this.active()]);
   protected readonly stack = MARQUEE_STACK;
-
-  protected select(index: number): void {
-    this.active.set(index);
-  }
-
-  protected onTabKeydown(event: KeyboardEvent, index: number): void {
-    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-    event.preventDefault();
-    const next = (index + (event.key === 'ArrowRight' ? 1 : -1) + this.files.length) % this.files.length;
-    this.active.set(next);
-    const tab = (event.currentTarget as HTMLElement).parentElement?.children[next] as HTMLElement | undefined;
-    tab?.focus();
-  }
 }

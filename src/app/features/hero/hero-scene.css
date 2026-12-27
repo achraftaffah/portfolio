@@ -1,0 +1,88 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.scene-shell {
+  border: 1px solid var(--code-line);
+  border-radius: 14px;
+  background: var(--code-bg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.scene-stage {
+  position: relative;
+  width: 100%;
+  height: 416px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+
+  &.is-hovering {
+    cursor: pointer;
+  }
+
+  &.is-dragging {
+    cursor: grabbing;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.scene-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--code-head);
+  border-top: 1px solid var(--code-line);
+  color: var(--code-mute);
+  font: 400 11.5px/1.4 var(--font-mono);
+}
+
+.scene-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex: none;
+}
+
+.scene-hint {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--code-mute);
+}
+
+@media (max-width: 640px) {
+  .scene-stage {
+    height: 328px;
+  }
+
+  .scene-hint {
+    display: none;
+  }
+}

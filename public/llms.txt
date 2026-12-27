@@ -1,0 +1,40 @@
+# Achraf Taffah — Java & Spring Boot Backend Engineer
+
+> Java 21 & Spring Boot backend engineer based in Casablanca, Morocco (GMT+1). Open to backend engineering roles (remote or Casablanca).
+
+## Links
+- Portfolio: https://achraf-taffah-portfolio.netlify.app/
+- GitHub Pages Mirror: https://achraftaffah.github.io/portfolio/
+- GitHub: https://github.com/achraftaffah
+- LinkedIn: https://linkedin.com/in/achraf-taffahb679a01aa
+- Email: taffahachraf184@gmail.com
+- Phone: +212 684-134782
+- CV: https://drive.google.com/drive/folders/1gRe74BmHGkwrhCzu9K5OiweoPhan-EcL
+
+## Summary
+Nearly 3 years of hands-on experience building reliable, high-volume microservices in healthcare, banking, and messaging. Currently Backend Engineer and technical owner of the radiotherapy module in HIS v2 (a multi-facility hospital information system) at Binarios IT (T2S Group).
+
+## Experience
+- **Backend Engineer — Binarios IT (T2S Group)** (Jan 2026 – Present, Casablanca): Technical owner of the HIS v2 radiotherapy module; Spring Boot microservices, REST APIs, PostgreSQL optimization, DICOM/PACS/RIS interoperability, Jenkins CI/CD, ELK, OpenTelemetry.
+- **Full Stack Engineer — smsmode** (Aug 2024 – Dec 2025, Casablanca): Messaging platform migration to microservices; Java, Spring Boot, Spring Cloud, Spring Security, RabbitMQ, Vault, Consul, GitLab CI/CD, SonarQube, Angular.
+- **Full Stack Intern — Adria Business & Technology (Attijariwafa Bank)** (Feb – Jul 2024, Casablanca): Audit module with Spring Boot, Spring Cloud, Keycloak, Spring Batch, React, Redux.
+- **Full Stack Intern — Adria Business & Technology (E-banking)** (Jul – Aug 2023, Casablanca): E-banking system with Spring Boot, Spring Security, OpenAPI, JJWT, MySQL, React.
+- **Full Stack Intern — Guide Derb Omar** (Jul – Aug 2022, Casablanca): Freight transport web application with Node.js, Express.js, MongoDB, React.
+
+## Selected Projects & Interactive Demos
+- **Patient Record Management SaaS**: Production healthcare SaaS (Spring Boot, Spring Cloud, Spring Batch, PostgreSQL, Keycloak, React, Redux).
+- **Secured Payment Module (ENSET ERP)**: Student payment module with 3-D Secure checkout flow and reconciliation (Spring Cloud, Keycloak, MySQL, React.js).
+- **Ajincodew Academy**: Founder-built course platform and admin dashboard (Angular, TypeScript, RxJS, Chart.js, Supabase).
+- **Oncology & Radiotherapy Module (HIS v2)**: Enterprise case study covering treatment planning, RT session scheduling, and DICOM exchange.
+- **PostgreSQL N+1 Performance Lab**: Interactive browser sandbox to diagnose an N+1 query, inspect `EXPLAIN (ANALYZE, BUFFERS)`, add an index, and re-benchmark.
+
+## Education & Certifications
+- State Engineer, Software Engineering & Distributed Computer Systems — ENSET Mohammedia (2021–2024)
+- Higher Technician Diploma (BTS), Multimedia & Web Design — BTS Chichaoua (2019–2021)
+- 2nd place, ENSET Hackathon 2023
+- HackerRank Certificates: Java, SQL, Node.js (Basic)
+- Cisco Networking Academy: NDG Linux Unhatched
+- Zenika Maroc: Kafka Speed Training, Node.js Speed Training
+
+## Languages
+Arabic (Native), French (Upper intermediate), English (Intermediate)
