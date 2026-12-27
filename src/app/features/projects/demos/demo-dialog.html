@@ -14,7 +14,7 @@
       <span class="demo-sim">Simulated · sample data</span>
     </div>
 
-    <div class="demo-frame">
+    <div [class]="'demo-frame demo-frame--' + demoId()">
       @for (round of [resetRound()]; track round) {
         @switch (demoId()) {
           @case ('patients') {
@@ -33,9 +33,7 @@
     <div class="demo-screens" role="group" aria-label="Demo screens">
       @for (s of screens(); track s.id; let i = $index) {
         <button type="button" [class.active]="screenId() === s.id" [attr.aria-pressed]="screenId() === s.id" (click)="goScreen(s.id)">
-          <span class="demo-thumb" [class]="'demo-thumb demo-thumb--' + demoId() + ' demo-thumb--' + demoId() + '-' + i" aria-hidden="true">
-            <i></i><i></i><i></i>
-          </span>
+          <app-demo-thumb [demo]="demoId()" [screen]="s.id" />
           <span class="demo-screen-label"><b>0{{ i + 1 }}</b>{{ s.label }}</span>
         </button>
       }

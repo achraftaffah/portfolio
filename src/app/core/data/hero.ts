@@ -70,9 +70,9 @@ export const CODE_FILES: readonly CodeFile[] = [
   <span class="t">tracing.sampling.probability</span>: <span class="a">0.1</span>`),
   },
   {
-    name: 'GET /actuator/health',
+    name: 'actuator/health',
     status: 'Health: UP · 4 of 4 components',
-    lines: html(`<span class="c">// 200 OK · 6 ms</span>
+    lines: html(`<span class="c">// GET /actuator/health · 200 OK · 6 ms</span>
 {
   <span class="t">"status"</span>: <span class="s">"UP"</span>,
   <span class="t">"components"</span>: {

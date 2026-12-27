@@ -1,42 +1,26 @@
 /* ==========================================================================
-   Simulated product demos (live inside the Material dialog)
-   Always light, like screenshots of a real product. Container queries make
-   each app adapt to the dialog stage rather than the page viewport.
+   Shared demo stage rules.
+
+   Each simulated product owns its visual language in its component stylesheet
+   (patients-demo.css, enset-demo.css, academy-demo.css). Only the container
+   and a couple of resets live here.
    ========================================================================== */
 
 .demo-frame {
   container-type: inline-size;
   color-scheme: light;
-  --d-key: #0b6e69;
-  --d-key-soft: #e2f1ef;
-  --d-ink: #14262b;
-  --d-mute: #5a6b70;
-  --d-line: #dde5e6;
-  --d-line-strong: #c5d1d3;
-  --d-bg: #f4f8f7;
 
-  :is(h4, h5) {
-    margin: 0;
-    font-family: var(--font-display);
-    color: var(--d-ink);
-    letter-spacing: -0.02em;
-  }
-
-  p,
-  ul,
-  ol,
-  dl,
-  dd {
+  :where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure) {
     margin: 0;
     padding: 0;
   }
 
-  ul,
-  ol {
+  :where(ul, ol) {
     list-style: none;
   }
 }
 
+/* Visually hidden helper shared with page-level features (e.g. skills filter). */
 .demo-sr {
   position: absolute;
   width: 1px;
@@ -44,45 +28,4 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
-}
-
-.demo-count {
-  font: 500 10.5px/1 var(--font-mono);
-  color: var(--d-mute);
-  white-space: nowrap;
-}
-
-.ep-app,
-.ac-app,
-.ac-site {
-  color-scheme: light;
-  --d-key: #2b4591;
-  --d-key-soft: #e6ebf8;
-  --d-ink: #18203a;
-  --d-mute: #596279;
-  --d-line: #dde1ec;
-  --d-line-strong: #c3cadd;
-  --d-bg: #f5f7fb;
-}
-
-.ac-app,
-.ac-site {
-  --d-key: #a8431a;
-  --d-key-soft: #fbeae1;
-  --d-ink: #2a1d18;
-  --d-mute: #6f5f58;
-  --d-line: #e8dfda;
-  --d-line-strong: #d5c8c1;
-  --d-bg: #faf7f5;
-}
-
-.dp-app,
-.ep-app,
-.ac-app {
-  display: flex;
-  align-items: stretch;
-  min-height: 100%;
-  background: var(--d-bg);
-  color: var(--d-ink);
-  font: 400 13.5px/1.5 var(--font-body);
 }

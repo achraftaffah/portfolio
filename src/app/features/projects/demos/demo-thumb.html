@@ -1,0 +1,289 @@
+@switch (demo() + '-' + screen()) {
+  <!-- ============================================================
+       Vitalis Care · patient records (pine rail + light workspace)
+       ============================================================ -->
+  @case ('patients-list') {
+    <div class="th-scene th-app">
+      <aside class="th-rail">
+        <i class="th-rail-logo"></i>
+        <span class="th-rail-dot on"></span><span class="th-rail-dot"></span><span class="th-rail-dot"></span>
+      </aside>
+      <div class="th-main">
+        <div class="th-head-row"><span class="th-title th-title--w42"></span><i class="th-cta"></i></div>
+        <div class="th-kpis"><i></i><i></i><i></i></div>
+        <div class="th-list">
+          <span class="th-row"><i class="th-ava"></i><span class="th-lines"><b></b><small></small></span><em class="th-tag th-tag--amber"></em></span>
+          <span class="th-row"><i class="th-ava"></i><span class="th-lines"><b></b><small></small></span><em class="th-tag th-tag--blue"></em></span>
+          <span class="th-row"><i class="th-ava"></i><span class="th-lines"><b></b><small></small></span><em class="th-tag th-tag--green"></em></span>
+          <span class="th-row"><i class="th-ava"></i><span class="th-lines"><b></b><small></small></span><em class="th-tag th-tag--green"></em></span>
+        </div>
+      </div>
+    </div>
+  }
+
+  @case ('patients-record') {
+    <div class="th-scene th-app">
+      <aside class="th-rail">
+        <i class="th-rail-logo"></i>
+        <span class="th-rail-dot"></span><span class="th-rail-dot on"></span><span class="th-rail-dot"></span>
+      </aside>
+      <div class="th-main">
+        <div class="th-head-row">
+          <span class="th-person"><i class="th-ava th-ava--lg"></i><span class="th-lines"><b></b><small></small></span></span>
+          <em class="th-tag th-tag--green"></em>
+        </div>
+        <div class="th-facts"><i></i><i></i><i></i><i></i></div>
+        <div class="th-cols th-cols--wide">
+          <div class="th-panel th-panel--chart">
+            <svg viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true">
+              <path class="th-chart-band" d="M0,10 H100 V24 H0 Z" />
+              <path d="M2,30 L18,25 L34,29 L50,18 L66,21 L82,11 L98,14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="98" cy="14" r="2.6" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="th-panel th-panel--lines"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @case ('patients-schedule') {
+    <div class="th-scene th-app">
+      <aside class="th-rail">
+        <i class="th-rail-logo"></i>
+        <span class="th-rail-dot"></span><span class="th-rail-dot"></span><span class="th-rail-dot on"></span>
+      </aside>
+      <div class="th-main">
+        <div class="th-head-row"><span class="th-title th-title--w34"></span><em class="th-tag th-tag--blue"></em></div>
+        <div class="th-cal">
+          <div class="th-cal-head"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="th-cal-row"><i class="is-line"></i><i></i><i></i><i class="is-soft"></i><i></i><i></i></div>
+          <div class="th-cal-row"><i class="is-line"></i><i></i><i class="is-solid"></i><i></i><i></i><i></i></div>
+          <div class="th-cal-row"><i class="is-line"></i><i class="is-soft"></i><i></i><i></i><i class="is-solid"></i><i></i></div>
+          <div class="th-cal-row"><i class="is-line"></i><i></i><i></i><i class="is-soft"></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @case ('patients-billing') {
+    <div class="th-scene th-app">
+      <aside class="th-rail">
+        <i class="th-rail-logo"></i>
+        <span class="th-rail-dot"></span><span class="th-rail-dot"></span><span class="th-rail-dot"></span><span class="th-rail-dot on"></span>
+      </aside>
+      <div class="th-main">
+        <div class="th-head-row"><span class="th-title th-title--w40"></span><em class="th-tag th-tag--amber"></em></div>
+        <div class="th-cols">
+          <div class="th-panel th-panel--paper">
+            <span class="th-paper-head"><i class="th-logo-dot"></i><b></b></span>
+            <i class="th-bar"></i><i class="th-bar th-bar--short"></i>
+            <span class="th-paper-total"><b></b><em></em></span>
+          </div>
+          <div class="th-panel th-panel--pay">
+            <span class="th-radios"><i class="on"></i><i></i><i></i></span>
+            <span class="th-amount-bars"><b></b><em></em></span>
+            <i class="th-btn-bar"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- ============================================================
+       ENSET Pay · sapphire top navigation + light portal
+       ============================================================ -->
+  @case ('enset-fees') {
+    <div class="th-scene th-app th-app--top">
+      <div class="th-topbar">
+        <i class="th-logo-dot th-logo-dot--key"></i>
+        <span class="th-brand-bar"></span>
+        <span class="th-tabs"><i class="on"></i><i></i><i></i><i></i></span>
+        <i class="th-user-dot"></i>
+      </div>
+      <div class="th-main">
+        <div class="th-hero-grid">
+          <div class="th-balance">
+            <span class="th-balance-top"><i></i><em></em></span>
+            <b class="th-balance-amt"></b>
+            <span class="th-balance-bar"><i></i></span>
+            <span class="th-balance-foot"><i></i><i></i></span>
+          </div>
+          <div class="th-minis"><span class="th-mini"><i></i><b></b></span><span class="th-mini"><i></i><b></b></span></div>
+        </div>
+        <div class="th-list th-list--flat">
+          <span class="th-row th-row--fee"><i class="th-index"></i><span class="th-lines"><b></b><small></small></span><em class="th-amt"></em><i class="th-pill-btn th-pill-btn--ghost"></i></span>
+          <span class="th-row th-row--fee"><i class="th-index"></i><span class="th-lines"><b></b><small></small></span><em class="th-amt"></em><i class="th-pill-btn"></i></span>
+          <span class="th-row th-row--fee"><i class="th-index"></i><span class="th-lines"><b></b><small></small></span><em class="th-amt"></em><i class="th-pill-btn"></i></span>
+        </div>
+      </div>
+    </div>
+  }
+
+  @case ('enset-checkout') {
+    <div class="th-scene th-app th-app--top">
+      <div class="th-topbar">
+        <i class="th-logo-dot th-logo-dot--key"></i>
+        <span class="th-brand-bar"></span>
+        <span class="th-tabs"><i></i><i class="on"></i><i></i><i></i></span>
+        <i class="th-user-dot"></i>
+      </div>
+      <div class="th-main">
+        <span class="th-steps"><i class="on"></i><i></i><i></i></span>
+        <div class="th-checkout-grid">
+          <div class="th-panel th-panel--card">
+            <div class="th-credit-card">
+              <span class="th-cc-top"><i></i><em></em></span>
+              <i class="th-cc-chip"></i>
+              <b class="th-cc-num"></b>
+            </div>
+            <i class="th-btn-bar th-btn-bar--wide"></i>
+          </div>
+          <div class="th-panel th-panel--otp">
+            <b class="th-title th-title--w72"></b>
+            <span class="th-otp-row"><i></i><i></i><i></i><i></i></span>
+            <i class="th-btn-bar"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @case ('enset-receipts') {
+    <div class="th-scene th-app th-app--top">
+      <div class="th-topbar">
+        <i class="th-logo-dot th-logo-dot--key"></i>
+        <span class="th-brand-bar"></span>
+        <span class="th-tabs"><i></i><i></i><i class="on"></i><i></i></span>
+        <i class="th-user-dot"></i>
+      </div>
+      <div class="th-main">
+        <div class="th-receipt-grid">
+          <div class="th-pick-list">
+            <span class="th-pick on"><i class="th-logo-dot th-logo-dot--key"></i><span class="th-lines"><b></b><small></small></span></span>
+            <span class="th-pick"><i class="th-logo-dot"></i><span class="th-lines"><b></b><small></small></span></span>
+            <span class="th-pick"><i class="th-logo-dot"></i><span class="th-lines"><b></b><small></small></span></span>
+          </div>
+          <div class="th-receipt-paper">
+            <span class="th-receipt-head"><i></i><em></em></span>
+            <b class="th-receipt-amt"></b>
+            <i class="th-bar"></i><i class="th-bar th-bar--short"></i>
+            <span class="th-barcode"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @case ('enset-office') {
+    <div class="th-scene th-app th-app--top">
+      <div class="th-topbar">
+        <i class="th-logo-dot th-logo-dot--key"></i>
+        <span class="th-brand-bar"></span>
+        <span class="th-tabs"><i></i><i></i><i></i><i class="on"></i></span>
+        <i class="th-user-dot th-user-dot--staff"></i>
+      </div>
+      <div class="th-main">
+        <div class="th-kpis th-kpis--gap"><i></i><i></i><i></i></div>
+        <div class="th-list th-list--flat">
+          <span class="th-row th-row--ledger"><i class="th-code-bar"></i><span class="th-lines"><b></b><small></small></span><em class="th-tag th-tag--green"></em><i class="th-pill-btn th-pill-btn--ghost"></i></span>
+          <span class="th-row th-row--ledger"><i class="th-code-bar"></i><span class="th-lines"><b></b><small></small></span><em class="th-tag th-tag--amber"></em><i class="th-pill-btn"></i></span>
+          <span class="th-row th-row--ledger"><i class="th-code-bar"></i><span class="th-lines"><b></b><small></small></span><em class="th-tag th-tag--green"></em><i class="th-pill-btn th-pill-btn--ghost"></i></span>
+          <span class="th-row th-row--ledger"><i class="th-code-bar"></i><span class="th-lines"><b></b><small></small></span><em class="th-tag th-tag--amber"></em><i class="th-pill-btn"></i></span>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- ============================================================
+       Ajincodew Academy · cream editorial site + dark admin console
+       ============================================================ -->
+  @case ('academy-site') {
+    <div class="th-scene th-site">
+      <div class="th-site-nav">
+        <i class="th-logo-sq"></i><b class="th-brand-bar th-brand-bar--dark"></b>
+        <span class="th-site-links"><i></i><i></i><i></i></span>
+        <i class="th-site-cta"></i>
+      </div>
+      <div class="th-site-hero">
+        <div class="th-site-copy">
+          <span class="th-hero-tag"></span>
+          <b class="th-h1"></b>
+          <b class="th-h1 th-h1--short"></b>
+          <span class="th-hero-stats"><i></i><i></i><i></i></span>
+        </div>
+        <div class="th-code-card">
+          <span class="th-code-card-bar"><i></i><i></i><i></i></span>
+          <span class="th-code-lines"><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
+      <div class="th-site-cards">
+        <span class="th-course-mini"><i class="th-art-1"></i><b></b><em></em></span>
+        <span class="th-course-mini"><i class="th-art-2"></i><b></b><em></em></span>
+        <span class="th-course-mini"><i class="th-art-3"></i><b></b><em></em></span>
+      </div>
+    </div>
+  }
+
+  @case ('academy-dash') {
+    <div class="th-scene th-app th-admin">
+      <div class="th-topbar">
+        <i class="th-logo-dot th-logo-dot--orange"></i>
+        <span class="th-brand-bar th-brand-bar--light"></span>
+        <span class="th-tabs th-tabs--dark"><i class="on"></i><i></i><i></i><i></i></span>
+        <i class="th-user-dot th-user-dot--lime"></i>
+      </div>
+      <div class="th-main">
+        <div class="th-kpis th-kpis--four"><i class="is-lime"></i><i></i><i></i><i></i></div>
+        <div class="th-cols">
+          <div class="th-panel th-panel--dark th-panel--bars">
+            <span class="th-bars">
+              <i style="height: 38%"></i><i style="height: 54%"></i><i style="height: 47%"></i>
+              <i style="height: 68%"></i><i style="height: 82%"></i><i class="is-now" style="height: 64%"></i>
+            </span>
+          </div>
+          <div class="th-panel th-panel--dark th-panel--hbars"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @case ('academy-courses') {
+    <div class="th-scene th-app th-admin">
+      <div class="th-topbar">
+        <i class="th-logo-dot th-logo-dot--orange"></i>
+        <span class="th-brand-bar th-brand-bar--light"></span>
+        <span class="th-tabs th-tabs--dark"><i></i><i></i><i class="on"></i><i></i></span>
+        <i class="th-user-dot th-user-dot--lime"></i>
+      </div>
+      <div class="th-main">
+        <div class="th-head-row"><span class="th-title th-title--w30"></span><em class="th-tag th-tag--orange"></em></div>
+        <div class="th-cat-grid">
+          <span class="th-cat-card"><i class="th-art-dot th-art-dot--1"></i><span class="th-lines"><b></b><small></small></span><em class="th-switch on"></em></span>
+          <span class="th-cat-card"><i class="th-art-dot th-art-dot--2"></i><span class="th-lines"><b></b><small></small></span><em class="th-switch on"></em></span>
+          <span class="th-cat-card"><i class="th-art-dot th-art-dot--3"></i><span class="th-lines"><b></b><small></small></span><em class="th-switch on"></em></span>
+          <span class="th-cat-card is-off"><i class="th-art-dot th-art-dot--4"></i><span class="th-lines"><b></b><small></small></span><em class="th-switch"></em></span>
+        </div>
+      </div>
+    </div>
+  }
+
+  @case ('academy-payments') {
+    <div class="th-scene th-app th-admin">
+      <div class="th-topbar">
+        <i class="th-logo-dot th-logo-dot--orange"></i>
+        <span class="th-brand-bar th-brand-bar--light"></span>
+        <span class="th-tabs th-tabs--dark"><i></i><i></i><i></i><i class="on"></i></span>
+        <i class="th-user-dot th-user-dot--lime"></i>
+      </div>
+      <div class="th-main">
+        <div class="th-head-row"><span class="th-title th-title--w36"></span><em class="th-tag th-tag--orange"></em></div>
+        <div class="th-clients">
+          <span class="th-client"><i class="th-ava th-ava--dark"></i><span class="th-lines"><b></b><small></small></span><em class="th-tag th-tag--green"></em></span>
+          <span class="th-client"><i class="th-ava th-ava--dark"></i><span class="th-lines"><b></b><small></small></span><em class="th-tag th-tag--amber"></em><i class="th-pill-btn th-pill-btn--orange"></i></span>
+          <span class="th-client"><i class="th-ava th-ava--dark"></i><span class="th-lines"><b></b><small></small></span><em class="th-tag th-tag--amber"></em><i class="th-pill-btn th-pill-btn--orange"></i></span>
+        </div>
+      </div>
+    </div>
+  }
+}

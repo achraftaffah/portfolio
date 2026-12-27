@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { DEMO_SCREENS } from '@core/data';
-import { formatMad } from '@shared/utils';
+import { formatMad, initials } from '@shared/utils';
 import { DemoHost } from './demo-host';
 
 type Screen = 'fees' | 'checkout' | 'receipts' | 'office';
@@ -38,11 +38,12 @@ function initialTx(): Tx[] {
   ];
 }
 
-/** Simulated student payment module: fees, checkout with bank check, receipts and finance office. */
+/** Simulated student payment app: fees, checkout with bank check, receipts and finance office. */
 @Component({
   selector: 'app-enset-demo',
   imports: [MatIconModule],
   templateUrl: './enset-demo.html',
+  styleUrl: './enset-demo.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EnsetDemo extends DemoHost<Screen> {
@@ -53,6 +54,8 @@ export class EnsetDemo extends DemoHost<Screen> {
   private timer?: ReturnType<typeof setTimeout>;
 
   protected readonly formatMad = formatMad;
+  protected readonly initials = initials;
+  protected readonly stepLabels = ['Card', 'Bank check', 'Done'];
   protected readonly filters: { key: Filter; label: string }[] = [
     { key: 'all', label: 'All' },
     { key: 'pending', label: 'Pending' },
@@ -75,6 +78,7 @@ export class EnsetDemo extends DemoHost<Screen> {
   protected readonly openTotal = computed(() => this.openFees().reduce((n, f) => n + f.amt, 0));
   protected readonly total = computed(() => this.fees().reduce((n, f) => n + f.amt, 0));
   protected readonly paidPct = computed(() => (this.total() ? (this.paidTotal() / this.total()) * 100 : 0));
+  protected readonly nextDue = computed(() => this.openFees()[0]);
   protected readonly dueFee = computed(() => this.fees().find((f) => f.id === this.dueId()) ?? this.fees()[0]);
   protected readonly stepIndex = computed(() => (this.step() === 'code' ? 1 : this.step() === 'done' ? 2 : 0));
   protected readonly receipt = computed(() => this.paidFees().find((f) => f.ref === this.rec()) ?? this.paidFees()[0]);
@@ -83,6 +87,7 @@ export class EnsetDemo extends DemoHost<Screen> {
     return this.tx().filter((t) => filter === 'all' || t[4] === filter);
   });
   protected readonly pendingTx = computed(() => this.tx().filter((t) => t[4] === 'pending'));
+  protected readonly matchedTx = computed(() => this.tx().filter((t) => t[4] === 'matched'));
   protected readonly pendingTotal = computed(() => this.pendingTx().reduce((n, t) => n + t[2], 0));
 
   constructor() {
@@ -134,6 +139,6 @@ export class EnsetDemo extends DemoHost<Screen> {
   }
 
   protected match(ref: string): void {
-    this.tx.update((list) => list.map((t) => (t[0] === ref ? [t[0], t[1], t[2], t[3], 'matched'] : t)));
+    this.tx.update((list) => list.map((t) => (t[0] === ref ? ([t[0], t[1], t[2], t[3], 'matched'] as Tx) : t)));
   }
 }

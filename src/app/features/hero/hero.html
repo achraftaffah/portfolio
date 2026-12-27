@@ -1,12 +1,10 @@
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-grid-bg" aria-hidden="true"></div>
-  <div class="hero-glow hero-glow--a" aria-hidden="true"></div>
-  <div class="hero-glow hero-glow--b" aria-hidden="true"></div>
-
   <div class="container hero-grid">
     <div class="hero-copy">
       <div class="hero-profile">
-        <img class="avatar" [src]="person.portrait" [alt]="'Portrait of ' + person.name" width="52" height="52" />
+        <div class="avatar-frame">
+          <img class="avatar" [src]="person.portrait" [alt]="'Portrait of ' + person.name" width="48" height="48" />
+        </div>
         <div class="who">
           <strong>{{ person.name }}</strong>
           <span>{{ person.location }} · {{ person.timezone }}</span>
@@ -53,7 +51,6 @@
     <div class="hero-visual" aria-label="Java and Spring Boot code samples">
       <div class="ide-window">
         <div class="ide-top">
-          <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="ide-tabs" role="tablist" aria-label="Source files">
             @for (file of files; track file.name; let i = $index) {
               <button
@@ -71,7 +68,7 @@
         </div>
 
         <div class="ide-body" role="tabpanel" [attr.aria-label]="activeFile().name">
-          <pre class="ide-code"><code>@for (line of activeFile().lines; track active() + '-' + $index) {<span class="ln" [style.animation-delay.ms]="$index * 16" [innerHTML]="line || '&nbsp;'"></span>}</code></pre>
+          <pre class="ide-code"><code>@for (line of activeFile().lines; track active() + '-' + $index) {<span class="ln" [innerHTML]="line || '&nbsp;'"></span>}</code></pre>
         </div>
 
         <div class="ide-status">
@@ -80,30 +77,21 @@
         </div>
       </div>
 
-      <div class="float-card float-card--health" aria-hidden="true">
-        <span class="float-icon float-icon--lime"><mat-icon svgIcon="shield" /></span>
-        <span>
-          <strong>4 / 4 components UP</strong>
-          <small>db · kafka · keycloak · disk</small>
-        </span>
-      </div>
-
-      <div class="float-card float-card--event" aria-hidden="true">
-        <span class="float-icon float-icon--green"><mat-icon svgIcon="zap" /></span>
-        <span>
-          <strong>Idempotent transfers</strong>
-          <small>&#64;Transactional → Kafka event</small>
-        </span>
+      <div class="hero-caption" aria-hidden="true">
+        <span><mat-icon svgIcon="shield" />4 / 4 components UP</span>
+        <span><mat-icon svgIcon="zap" />Idempotent &#64;Transactional → Kafka</span>
       </div>
     </div>
   </div>
 
-  <div class="stack-marquee" aria-label="Core technologies">
-    <div class="marquee-track">
-      @for (item of marquee; track $index) {
-        <span class="mq-item">{{ item }}</span>
-        <span class="mq-star" aria-hidden="true">✦</span>
-      }
+  <div class="stack-strip" aria-label="Core technologies">
+    <div class="container stack-strip-inner">
+      <span class="stack-label">Core stack</span>
+      <ul class="stack-items">
+        @for (item of stack; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
     </div>
   </div>
 </section>

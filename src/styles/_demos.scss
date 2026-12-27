@@ -1,15 +1,8 @@
 /* ==========================================================================
    Simulated product demos — barrel loaded by src/styles.scss.
 
-   Always light, like screenshots of a real product. Files are loaded in
-   cascade order: tokens/base → shared shell → tables → controls →
-   per-demo screens → container queries.
+   The three demos have deliberately different identities, so their layout
+   and styling live with each component. Only the shared stage container and
+   screen-reader helper are global (see src/styles/demos/_base.scss).
    ========================================================================== */
 @use './demos/base';
-@use './demos/layout';
-@use './demos/tables';
-@use './demos/controls';
-@use './demos/patients';
-@use './demos/enset';
-@use './demos/academy';
-@use './demos/responsive';

@@ -4,30 +4,18 @@
 
 .footer {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
   border-top: 1px solid var(--line);
   background: var(--footer-bg);
   color: var(--ink);
   transition:
-    background-color 0.35s ease,
-    border-color 0.35s ease;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: auto -10% -70% 30%;
-    z-index: -1;
-    height: 320px;
-    background: radial-gradient(closest-side, var(--footer-glow), transparent);
-    pointer-events: none;
-  }
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .footer-in {
   display: grid;
-  gap: 30px;
-  padding-block: clamp(36px, 4.6vw, 60px) clamp(24px, 2.6vw, 32px);
+  gap: 24px;
+  padding-block: clamp(32px, 4vw, 48px) clamp(22px, 2.4vw, 28px);
 }
 
 .footer-top {
@@ -35,34 +23,34 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 22px 40px;
+  gap: 20px 36px;
 }
 
 .footer-brand {
   display: inline-flex;
   align-items: center;
-  gap: 13px;
+  gap: 11px;
   text-decoration: none;
 
   &:focus-visible {
     outline: 2px solid var(--brand);
-    outline-offset: 6px;
-    border-radius: 12px;
+    outline-offset: 4px;
+    border-radius: 8px;
   }
 }
 
 .footer-mark {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 38px;
+  height: 38px;
   flex: none;
-  border-radius: 14px;
-  background: var(--brand);
-  color: var(--on-brand);
-  font: 800 17px/1 var(--font-display);
-  letter-spacing: -0.03em;
-  box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--brand) 70%, transparent);
+  border: 1px solid var(--line-2);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 14.5px/1 var(--font-display);
+  letter-spacing: -0.04em;
 }
 
 .footer-id {
@@ -73,14 +61,14 @@
 
   b {
     color: var(--ink);
-    font: 700 19px/1.15 var(--font-display);
+    font: 600 16px/1.2 var(--font-display);
     letter-spacing: -0.02em;
   }
 
   small {
-    margin-top: 3px;
+    margin-top: 2px;
     color: var(--mute);
-    font-size: 12.5px;
+    font-size: 12px;
     line-height: 1.4;
   }
 }
@@ -89,48 +77,48 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px 8px;
+  gap: 6px 18px;
 
   a {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 9px 13px;
-    border-radius: 999px;
+    gap: 4px;
+    padding: 4px 0;
     color: var(--ink-2);
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
-    transition:
-      background-color 0.2s ease,
-      color 0.2s ease;
+    transition: color 0.18s ease;
 
     mat-icon {
-      width: 15px;
-      height: 15px;
-      font-size: 15px;
+      width: 14px;
+      height: 14px;
+      font-size: 14px;
     }
 
     &:hover {
-      background: var(--surface-2);
       color: var(--ink);
     }
 
     &:focus-visible {
       outline: 2px solid var(--brand);
-      outline-offset: 2px;
+      outline-offset: 3px;
+      border-radius: 4px;
     }
   }
 
   .footer-top-link {
-    border: 1px solid var(--brand-line);
-    background: var(--brand-soft);
-    color: var(--brand-ink);
+    padding: 7px 12px;
+    border: 1px solid var(--line-2);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 600;
 
     &:hover {
-      border-color: transparent;
-      background: var(--brand);
-      color: var(--on-brand);
+      border-color: var(--brand-line);
+      color: var(--brand-ink);
     }
   }
 }
@@ -141,7 +129,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 24px;
-  padding-top: 22px;
+  padding-top: 20px;
   border-top: 1px solid var(--line);
 
   p {
@@ -152,17 +140,8 @@
   }
 
   .footer-built {
-    font: 500 11px/1.5 var(--font-mono);
-    letter-spacing: 0.02em;
+    font: 500 11.5px/1.5 var(--font-mono);
+    letter-spacing: 0.01em;
     color: var(--mute);
-  }
-}
-
-@media (max-width: 640px) {
-  .footer-nav {
-    a {
-      padding: 8px 11px;
-      font-size: 13px;
-    }
   }
 }

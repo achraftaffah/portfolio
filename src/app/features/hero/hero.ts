@@ -4,7 +4,7 @@ import { CODE_FILES, MARQUEE_STACK, PERSON } from '@core/data';
 
 /**
  * Hero section: positioning, quick stats, CV link, tabbed code window
- * and the looping technology marquee.
+ * and a clean core-technology index strip.
  */
 @Component({
   selector: 'app-hero',
@@ -18,8 +18,7 @@ export class Hero {
   protected readonly files = CODE_FILES;
   protected readonly active = signal(0);
   protected readonly activeFile = computed(() => this.files[this.active()]);
-  /** Doubled so the CSS marquee loops seamlessly at -50%. */
-  protected readonly marquee = [...MARQUEE_STACK, ...MARQUEE_STACK];
+  protected readonly stack = MARQUEE_STACK;
 
   protected select(index: number): void {
     this.active.set(index);

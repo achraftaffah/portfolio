@@ -4,6 +4,7 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatIconModule } from '@angular/material/icon';
 import { DEMO_ORDER, DEMOS, DEMO_SCREENS, DemoId, DemoScreen } from '@core/data';
 import { AcademyDemo } from './academy-demo';
+import { DemoThumb } from './demo-thumb';
 import { EnsetDemo } from './enset-demo';
 import { PatientsDemo } from './patients-demo';
 
@@ -19,7 +20,7 @@ export interface DemoDialogData {
  */
 @Component({
   selector: 'app-demo-dialog',
-  imports: [MatDialogModule, MatButtonModule, MatIconModule, PatientsDemo, EnsetDemo, AcademyDemo],
+  imports: [MatDialogModule, MatButtonModule, MatIconModule, PatientsDemo, EnsetDemo, AcademyDemo, DemoThumb],
   templateUrl: './demo-dialog.html',
   styleUrl: './demo-dialog.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

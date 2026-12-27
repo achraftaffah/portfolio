@@ -74,6 +74,7 @@ function initialSlots(): Record<string, number> {
   selector: 'app-patients-demo',
   imports: [MatIconModule],
   templateUrl: './patients-demo.html',
+  styleUrl: './patients-demo.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PatientsDemo extends DemoHost<Screen> {

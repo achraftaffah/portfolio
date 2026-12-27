@@ -18,37 +18,19 @@
 
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-  gap: clamp(28px, 4.2vw, 64px);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4vw, 56px);
   align-items: start;
-  isolation: isolate;
   overflow: hidden;
-  padding: clamp(24px, 4.4vw, 64px);
+  padding: clamp(24px, 3.8vw, 48px);
   border: 1px solid var(--panel-border);
-  border-radius: 34px;
-  background:
-    radial-gradient(90% 90% at 100% 0%, color-mix(in srgb, var(--green) 16%, transparent), transparent 56%),
-    radial-gradient(70% 80% at 0% 100%, var(--brand-soft), transparent 60%),
-    var(--panel-bg);
+  border-radius: 18px;
+  background: var(--panel-bg);
   color: var(--cp-ink);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-sm);
   transition:
-    background-color 0.35s ease,
-    border-color 0.35s ease;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image:
-      linear-gradient(var(--panel-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--panel-grid) 1px, transparent 1px);
-    background-size: 48px 48px;
-    -webkit-mask-image: radial-gradient(95% 95% at 80% 10%, #000, transparent 76%);
-    mask-image: radial-gradient(95% 95% at 80% 10%, #000, transparent 76%);
-    pointer-events: none;
-  }
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 /* ==========================================================================
@@ -59,87 +41,62 @@
 
   .kicker {
     color: var(--cp-lime);
-
-    &::before {
-      background: var(--cp-lime);
-    }
   }
 
   h2 {
     margin: 0;
     color: var(--cp-ink);
-    font-size: clamp(36px, 4.6vw, 62px);
+    font-size: clamp(30px, 3.6vw, 46px);
     font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.045em;
+    line-height: 1.05;
+    letter-spacing: -0.036em;
     text-wrap: balance;
   }
 }
 
 .contact-sub {
-  max-width: 44ch;
-  margin: 20px 0 0;
+  max-width: 42ch;
+  margin: 16px 0 0;
   color: var(--cp-ink-2);
-  font-size: clamp(15.5px, 1.25vw, 17.5px);
-  line-height: 1.68;
+  font-size: clamp(15px, 1.15vw, 16px);
+  line-height: 1.62;
 }
 
 .contact-avail {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  margin: 22px 0 0;
-  padding: 9px 14px;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 6px 11px;
   border: 1px solid var(--brand-line);
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--brand-soft);
   color: var(--cp-lime);
-  font: 600 12px/1.2 var(--font-mono);
-  letter-spacing: 0.01em;
-
-  .dot {
-    background: var(--brand);
-
-    &.dot--live {
-      animation: cp-dot 1.8s ease-out infinite;
-    }
-  }
-}
-
-@keyframes cp-dot {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 55%, transparent);
-  }
-  70% {
-    box-shadow: 0 0 0 8px color-mix(in srgb, var(--brand) 0%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 0%, transparent);
-  }
+  font: 500 11.5px/1.2 var(--font-mono);
 }
 
 .contact-list {
   display: grid;
   gap: 8px;
-  margin: 28px 0 0;
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
 
   li {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
     min-width: 0;
-    padding: 10px 10px 10px 11px;
+    padding: 9px 9px 9px 10px;
     border: 1px solid var(--cp-line);
-    border-radius: 16px;
+    border-radius: 10px;
     background: var(--panel-item-bg);
     transition:
-      border-color 0.2s ease,
-      background-color 0.2s ease;
+      border-color 0.18s ease,
+      background-color 0.18s ease;
 
     &:hover {
-      border-color: var(--brand-line);
+      border-color: var(--cp-line-2);
       background: var(--panel-item-hover);
     }
   }
@@ -148,17 +105,18 @@
 .contact-ico {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   flex: none;
-  border-radius: 11px;
-  background: var(--brand-soft);
+  border: 1px solid var(--cp-line);
+  border-radius: 8px;
+  background: var(--panel-card);
   color: var(--cp-lime);
 
   mat-icon {
-    width: 18px;
-    height: 18px;
-    font-size: 18px;
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
   }
 }
 
@@ -168,10 +126,10 @@
 
   small {
     display: block;
-    margin-bottom: 2px;
+    margin-bottom: 1px;
     color: var(--cp-mute);
-    font: 600 9.5px/1.3 var(--font-mono);
-    letter-spacing: 0.12em;
+    font: 500 9.5px/1.3 var(--font-mono);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
@@ -179,12 +137,11 @@
     display: block;
     overflow-wrap: break-word;
     color: var(--cp-ink);
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 13.5px;
+    font-weight: 500;
     line-height: 1.4;
-    letter-spacing: -0.005em;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 0.18s ease;
 
     &:hover {
       color: var(--cp-lime);
@@ -201,29 +158,29 @@
 .contact-list .contact-copy {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   flex: none;
   padding: 0;
   border: 1px solid var(--cp-line);
-  border-radius: 10px;
+  border-radius: 7px;
   background: var(--panel-copy-bg);
   color: var(--cp-ink-2);
   transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    color 0.2s ease;
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
 
   mat-icon {
-    width: 17px;
-    height: 17px;
-    font-size: 17px;
+    width: 15px;
+    height: 15px;
+    font-size: 15px;
   }
 
   &:hover {
-    border-color: var(--brand-line);
-    background: var(--brand-soft);
-    color: var(--cp-lime);
+    border-color: var(--cp-line-2);
+    background: var(--panel-item-hover);
+    color: var(--cp-ink);
   }
 
   &:focus-visible {
@@ -242,16 +199,16 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 22px 0 0;
+  margin: 20px 0 0;
   color: var(--cp-mute);
   font-size: 12.5px;
   line-height: 1.5;
 
   mat-icon {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
     flex: none;
-    font-size: 15px;
+    font-size: 14px;
     color: var(--cp-mute);
   }
 }

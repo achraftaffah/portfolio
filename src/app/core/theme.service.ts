@@ -15,7 +15,7 @@ export class ThemeService {
     effect(() => {
       const theme = this._theme();
       document.documentElement.dataset['theme'] = theme;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#07100B' : '#F6F7F5');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0C0E11' : '#FAFAF8');
       try {
         localStorage.setItem('at-theme', theme);
       } catch {

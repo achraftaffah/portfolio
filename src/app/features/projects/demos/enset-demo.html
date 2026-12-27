@@ -1,272 +1,387 @@
-<div class="ep-app">
-  <aside class="ep-side">
-    <div class="ep-brand">
+<div class="ep-shell">
+  <header class="ep-nav">
+    <button type="button" class="ep-brand" aria-label="ENSET Pay home" (click)="go('fees')">
       <span class="ep-brand-mark"><mat-icon svgIcon="graduation" /></span>
-      <span>ENSET Payments</span>
-    </div>
-    <nav aria-label="Demo screens">
+      <span class="ep-brand-txt"><b>ENSET<em>Pay</em></b><small>Student payments</small></span>
+    </button>
+
+    <nav class="ep-tabs" aria-label="Demo screens">
       @for (s of screens; track s.id) {
-        <button type="button" [class.active]="screen() === s.id" (click)="go(s.id)">
+        <button
+          type="button"
+          [class.active]="screen() === s.id"
+          [attr.aria-current]="screen() === s.id ? 'page' : null"
+          (click)="go(s.id)"
+        >
           <mat-icon [svgIcon]="s.icon" />
-          {{ s.label }}
+          <span>{{ s.label }}</span>
         </button>
       }
     </nav>
+
     <div class="ep-user">
-      <span class="ep-ava">{{ screen() === 'office' ? 'FO' : 'ZL' }}</span>
-      <span>
+      <span class="ep-user-txt">
         <b>{{ screen() === 'office' ? 'Finance Office' : 'Zineb Lahlou' }}</b>
         <small>{{ screen() === 'office' ? 'Staff access' : 'Student · CS 3' }}</small>
       </span>
+      <span class="ep-user-ava" [class.ep-user-ava--staff]="screen() === 'office'">
+        {{ screen() === 'office' ? 'FO' : 'ZL' }}
+      </span>
     </div>
-  </aside>
+  </header>
 
-  <div class="ep-main">
+  <main class="ep-body">
     @switch (screen()) {
       @case ('fees') {
-        <header class="demo-head">
+        <section class="ep-intro">
           <div>
-            <span class="demo-eyebrow">Student portal · 2025–2026</span>
-            <h4>My fees</h4>
+            <span class="ep-eyebrow">Student portal · 2025–2026</span>
+            <h4>Hello, Zineb</h4>
+            <p class="ep-lead">Here is where your tuition stands this year.</p>
           </div>
-          <span class="demo-chip">Signed in as <b>Zineb Lahlou</b></span>
-        </header>
+          <span class="ep-chip"><mat-icon svgIcon="shield" /> Signed in as <b>Zineb Lahlou</b></span>
+        </section>
 
-        <section class="ep-balance">
-          <div>
-            <span>Left to pay</span>
+        <div class="ep-hero">
+          <section class="ep-balance">
+            <div class="ep-balance-head">
+              <span>Left to pay</span>
+              <span class="ep-balance-pct">{{ paidPct().toFixed(0) }}% paid</span>
+            </div>
             <strong>{{ formatMad(openTotal()) }}</strong>
-          </div>
-          <div class="ep-progress-wrap">
+            <p>of {{ formatMad(total()) }} tuition for the year</p>
             <div class="ep-progress" role="progressbar" [attr.aria-valuenow]="paidPct()" aria-valuemin="0" aria-valuemax="100">
               <i [style.width.%]="paidPct()"></i>
             </div>
-            <small>{{ formatMad(paidTotal()) }} paid of {{ formatMad(total()) }}</small>
-          </div>
-        </section>
+            <div class="ep-balance-foot">
+              <span>{{ formatMad(paidTotal()) }} paid</span>
+              <span>{{ openFees().length }} instalments left</span>
+            </div>
+          </section>
 
-        <div class="demo-table-wrap">
-          <table class="demo-table ep-table-fees">
-            <thead>
-              <tr>
-                <th scope="col">Fee</th>
-                <th scope="col">Due</th>
-                <th scope="col">Amount</th>
-                <th scope="col">Status</th>
-                <th scope="col"><span class="demo-sr">Action</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (fee of fees(); track fee.id) {
-                @let ref = fee.ref;
-                <tr>
-                  <td><b>{{ fee.name }}</b></td>
-                  <td>{{ fee.date }}</td>
-                  <td class="num">{{ formatMad(fee.amt) }}</td>
-                  <td>
-                    @if (ref) {
-                      <span class="demo-pill demo-pill--ok">Paid</span>
-                    } @else {
-                      <span class="demo-pill demo-pill--warn">Due</span>
-                    }
-                  </td>
-                  <td class="ta-r">
-                    @if (ref) {
-                      <button type="button" class="demo-btn demo-btn--ghost demo-btn--sm" (click)="openReceipt(ref)">Receipt</button>
-                    } @else {
-                      <button type="button" class="demo-btn demo-btn--sm" (click)="start(fee.id)">Pay</button>
-                    }
-                  </td>
-                </tr>
-              }
-            </tbody>
-          </table>
+          <div class="ep-mini-grid">
+            <section class="ep-mini">
+              <span class="ep-mini-icon ep-mini-icon--violet"><mat-icon svgIcon="check-circle" /></span>
+              <span class="ep-mini-txt"><small>Paid so far</small><b>{{ formatMad(paidTotal()) }}</b></span>
+            </section>
+            @if (nextDue(); as nd) {
+              <section class="ep-mini">
+                <span class="ep-mini-icon ep-mini-icon--blue"><mat-icon svgIcon="calendar" /></span>
+                <span class="ep-mini-txt"><small>Next due · {{ nd.date }}</small><b>{{ formatMad(nd.amt) }}</b></span>
+              </section>
+            }
+          </div>
         </div>
-        <p class="demo-caption">Sample fees and amounts · paying is simulated in this demo.</p>
+
+        <section class="ep-panel">
+          <header class="ep-panel-head">
+            <div>
+              <h5>Payment plan</h5>
+              <p>{{ fees().length }} instalments · {{ openFees().length }} still due</p>
+            </div>
+          </header>
+          <ul class="ep-fees">
+            @for (fee of fees(); track fee.id; let i = $index) {
+              @let ref = fee.ref;
+              <li class="ep-fee" [class.is-paid]="!!ref">
+                <span class="ep-fee-index">{{ i + 1 }}</span>
+                <span class="ep-fee-main">
+                  <b>{{ fee.name }}</b>
+                  <small>Due {{ fee.date }} @if (ref) { · {{ ref }} }</small>
+                </span>
+                <span class="ep-fee-amount">{{ formatMad(fee.amt) }}</span>
+                <span class="ep-pill" [class]="ref ? 'ep-pill ep-pill--ok' : 'ep-pill ep-pill--warn'">
+                  <i aria-hidden="true"></i>{{ ref ? 'Paid' : 'Due' }}
+                </span>
+                @if (ref) {
+                  <button type="button" class="ep-btn ep-btn--ghost ep-btn--sm" (click)="openReceipt(ref)">Receipt</button>
+                } @else {
+                  <button type="button" class="ep-btn ep-btn--sm" (click)="start(fee.id)">Pay</button>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+        <p class="ep-caption">Sample fees and amounts · paying is simulated in this demo.</p>
       }
 
       @case ('checkout') {
         @let fee = dueFee();
-        <header class="demo-head">
+
+        <section class="ep-intro">
           <div>
-            <span class="demo-eyebrow">Secure checkout</span>
-            <h4>Checkout</h4>
+            <button type="button" class="ep-back" (click)="go('fees')"><mat-icon svgIcon="arrow-left" /> My fees</button>
+            <h4>Secure checkout</h4>
+            <p class="ep-lead">Paying {{ fee.name }}.</p>
           </div>
-        </header>
+          <span class="ep-chip ep-chip--lock"><mat-icon svgIcon="lock" /> 3-D Secure</span>
+        </section>
 
         <ol class="ep-steps" aria-label="Checkout progress">
-          @for (label of ['Card', 'Bank check', 'Done']; track label; let i = $index) {
+          @for (label of stepLabels; track label; let i = $index) {
             <li [class.past]="i < stepIndex()" [class.now]="i === stepIndex()" [attr.aria-current]="i === stepIndex() ? 'step' : null">
-              <span>0{{ i + 1 }}</span>{{ label }}
+              <span class="ep-step-dot">
+                @if (i < stepIndex()) {
+                  <mat-icon svgIcon="check" />
+                } @else {
+                  {{ i + 1 }}
+                }
+              </span>
+              <span class="ep-step-label">{{ label }}</span>
             </li>
           }
         </ol>
 
-        <div class="demo-cols">
-          <section class="demo-card">
+        <div class="ep-checkout">
+          <section class="ep-panel ep-checkout-main">
             @switch (step()) {
               @case ('done') {
                 <div class="ep-success">
-                  <span class="ep-check"><mat-icon svgIcon="check" /></span>
+                  <span class="ep-success-icon"><mat-icon svgIcon="check" /></span>
                   <h5>Payment complete</h5>
                   <p>{{ formatMad(fee.amt) }} received. Reference <b>{{ fee.ref }}</b>.</p>
-                  <button type="button" class="demo-btn demo-btn--sm" (click)="openReceipt(fee.ref)">View receipt</button>
+                  <button type="button" class="ep-btn" (click)="openReceipt(fee.ref)">
+                    View receipt <mat-icon svgIcon="arrow-right" />
+                  </button>
                 </div>
               }
               @case ('code') {
-                <h5>Confirm it’s you</h5>
-                <p class="demo-caption">Your bank sent a code. For this demo, enter <b>4821</b>.</p>
-                <form class="demo-form ep-code-form" (submit)="verify($event)">
-                  <label>
-                    <span class="demo-sr">Verification code</span>
-                    <input
-                      inputmode="numeric"
-                      maxlength="4"
-                      autocomplete="one-time-code"
-                      placeholder="••••"
-                      [value]="code()"
-                      (input)="onCode($event)"
-                      [attr.aria-invalid]="!!err()"
-                      [class.invalid]="!!err()"
-                    />
-                  </label>
-                  @if (err()) {
-                    <p class="demo-err" role="alert">{{ err() }}</p>
-                  }
-                  <button type="submit" class="demo-btn">Confirm payment</button>
-                </form>
+                <div class="ep-verify">
+                  <span class="ep-eyebrow">Bank verification</span>
+                  <h5>Confirm it’s you</h5>
+                  <p class="ep-copy">Your bank sent a 4-digit code to your phone. For this demo, enter <b>4821</b>.</p>
+                  <form class="ep-code-form" (submit)="verify($event)">
+                    <label>
+                      <span class="ep-sr">Verification code</span>
+                      <input
+                        inputmode="numeric"
+                        maxlength="4"
+                        autocomplete="one-time-code"
+                        placeholder="••••"
+                        [value]="code()"
+                        (input)="onCode($event)"
+                        [attr.aria-invalid]="!!err()"
+                        [class.invalid]="!!err()"
+                      />
+                    </label>
+                    @if (err()) {
+                      <p class="ep-err" role="alert">{{ err() }}</p>
+                    }
+                    <button type="submit" class="ep-btn ep-btn--lg">Confirm payment</button>
+                  </form>
+                  <p class="ep-caption">Never share your real bank codes.</p>
+                </div>
               }
               @default {
-                <h5>Sample card</h5>
-                <div class="ep-card">
-                  <span>ENSET student</span>
-                  <b>4000 •••• •••• 0077</b>
-                  <small><span>ZINEB LAHLOU</span><em>09/28</em></small>
+                <div class="ep-card-wrap">
+                  <header class="ep-panel-head">
+                    <div>
+                      <h5>Pay with your saved card</h5>
+                      <p>Card ending 0077 · Zineb Lahlou</p>
+                    </div>
+                    <span class="ep-chip-mini"><mat-icon svgIcon="shield" /> Bank-grade security</span>
+                  </header>
+
+                  <div class="ep-card" aria-hidden="true">
+                    <div class="ep-card-top">
+                      <span>ENSET <em>Pay</em></span>
+                      <mat-icon svgIcon="wifi" />
+                    </div>
+                    <span class="ep-card-chip"><i></i><i></i></span>
+                    <b class="ep-card-num">4000 <span>••••</span> <span>••••</span> 0077</b>
+                    <div class="ep-card-bottom">
+                      <span><small>Card holder</small>ZINEB LAHLOU</span>
+                      <span><small>Expires</small>09/28</span>
+                    </div>
+                  </div>
+
+                  <button type="button" class="ep-btn ep-btn--lg ep-btn--full" (click)="charge()" [disabled]="step() === 'wait'">
+                    @if (step() === 'wait') {
+                      <span class="ep-spinner" aria-hidden="true"></span> Contacting the bank…
+                    } @else {
+                      <mat-icon svgIcon="lock" /> Pay {{ formatMad(fee.amt) }}
+                    }
+                  </button>
+                  <p class="ep-caption">Simulated payment — no real card is charged.</p>
                 </div>
-                <button type="button" class="demo-btn" (click)="charge()" [disabled]="step() === 'wait'">
-                  @if (step() === 'wait') {
-                    <span class="demo-spinner" aria-hidden="true"></span> Contacting the bank…
-                  } @else {
-                    Pay {{ formatMad(fee.amt) }}
-                  }
-                </button>
-                <p class="demo-caption">Simulated payment — no real card is charged.</p>
               }
             }
           </section>
 
-          <section class="demo-card">
-            <h5>Summary</h5>
-            <ul class="demo-lines">
+          <aside class="ep-summary">
+            <span class="ep-eyebrow">Order summary</span>
+            <ul class="ep-sum-lines">
               <li><span>{{ fee.name }}</span><b>{{ formatMad(fee.amt) }}</b></li>
+              <li><span>Due date</span><b>{{ fee.date }}</b></li>
+              <li><span>Student</span><b>Zineb Lahlou</b></li>
               <li><span>Processing fee</span><b>0 MAD</b></li>
-              <li class="sum"><span>Total</span><b>{{ formatMad(fee.amt) }}</b></li>
             </ul>
-            <p class="demo-caption">Only your own fees can be paid from this account.</p>
-          </section>
+            <div class="ep-sum-total"><span>Total</span><b>{{ formatMad(fee.amt) }}</b></div>
+            <p class="ep-sum-note">
+              <mat-icon svgIcon="lock" />
+              <span>Only your own fees can be paid from this account.</span>
+            </p>
+          </aside>
         </div>
       }
 
       @case ('receipts') {
         @let r = receipt();
-        <header class="demo-head">
-          <div>
-            <span class="demo-eyebrow">Payment history</span>
-            <h4>Receipts</h4>
-          </div>
-        </header>
 
-        <div class="demo-cols demo-cols--narrow">
-          <ul class="ep-pick">
+        <section class="ep-intro">
+          <div>
+            <span class="ep-eyebrow">Payment history</span>
+            <h4>Receipts</h4>
+            <p class="ep-lead">Every completed payment lands here automatically.</p>
+          </div>
+          <span class="ep-chip"><mat-icon svgIcon="folder" /> {{ paidFees().length }} {{ paidFees().length === 1 ? 'receipt' : 'receipts' }}</span>
+        </section>
+
+        <div class="ep-receipts">
+          <div class="ep-receipt-list" role="list" aria-label="Paid fees">
             @for (fee of paidFees(); track fee.id) {
               @let ref = fee.ref;
               @if (ref) {
-                <li>
-                  <button type="button" [class.active]="ref === r?.ref" [attr.aria-pressed]="ref === r?.ref" (click)="openReceipt(ref)">
+                <button
+                  type="button"
+                  role="listitem"
+                  class="ep-receipt-pick"
+                  [class.active]="ref === r?.ref"
+                  [attr.aria-pressed]="ref === r?.ref"
+                  (click)="openReceipt(ref)"
+                >
+                  <span class="ep-pick-icon"><mat-icon svgIcon="file-text" /></span>
+                  <span class="ep-pick-txt">
                     <b>{{ fee.name }}</b>
-                    <span>{{ ref }}</span>
-                  </button>
-                </li>
+                    <small>{{ ref }} · {{ fee.date }}</small>
+                  </span>
+                  <span class="ep-pick-amt">{{ formatMad(fee.amt) }}</span>
+                  <mat-icon class="ep-pick-arrow" svgIcon="chevron-right" />
+                </button>
               }
             }
-          </ul>
+          </div>
 
-          <section class="demo-card ep-receipt">
-            @if (r) {
-              <div class="ep-receipt-top">
-                <h5>Payment receipt</h5>
-                <span class="demo-pill demo-pill--ok">Paid</span>
+          @if (r) {
+            <article class="ep-paper" aria-label="Payment receipt">
+              <header class="ep-paper-head">
+                <span class="ep-paper-logo"><mat-icon svgIcon="graduation" /> ENSET Pay</span>
+                <span class="ep-paper-badge">PAID</span>
+              </header>
+              <p class="ep-paper-title">Payment receipt</p>
+              <strong class="ep-paper-amt">{{ formatMad(r.amt) }}</strong>
+              <p class="ep-paper-for">{{ r.name }}</p>
+              <dl class="ep-paper-rows">
+                <div><dt>Reference</dt><dd>{{ r.ref }}</dd></div>
+                <div><dt>Student</dt><dd>Zineb Lahlou</dd></div>
+                <div><dt>Paid on</dt><dd>{{ r.date }}</dd></div>
+                <div><dt>Method</dt><dd>Card ending 0077</dd></div>
+              </dl>
+              <div class="ep-paper-barcode" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
               </div>
-              <ul class="demo-lines">
-                <li><span>Reference</span><b>{{ r.ref }}</b></li>
-                <li><span>Student</span><b>Zineb Lahlou</b></li>
-                <li><span>For</span><b>{{ r.name }}</b></li>
-                <li><span>Method</span><b>Card ending 0077</b></li>
-                <li class="sum"><span>Paid</span><b>{{ formatMad(r.amt) }}</b></li>
-              </ul>
-              <p class="demo-caption">ENSET · sample receipt · keep for your records</p>
-            }
-          </section>
+              <p class="ep-paper-foot">ENSET · sample receipt · keep for your records</p>
+            </article>
+          }
         </div>
+        <p class="ep-caption">Select a receipt to preview it.</p>
       }
 
       @case ('office') {
-        <header class="demo-head">
+        <section class="ep-intro">
           <div>
-            <span class="demo-eyebrow">Finance office</span>
+            <span class="ep-eyebrow">Finance office · staff access</span>
             <h4>Transactions</h4>
+            <p class="ep-lead">Match pending bank transfers against student accounts.</p>
           </div>
-          <span class="demo-chip">{{ pendingTx().length }} to match · {{ formatMad(pendingTotal()) }}</span>
-        </header>
+          <span class="ep-chip ep-chip--warn">
+            <i aria-hidden="true"></i>{{ pendingTx().length }} to match · {{ formatMad(pendingTotal()) }}
+          </span>
+        </section>
 
-        <div class="demo-seg" role="group" aria-label="Filter transactions">
-          @for (f of filters; track f.key) {
-            <button type="button" [class.active]="filter() === f.key" [attr.aria-pressed]="filter() === f.key" (click)="filter.set(f.key)">
-              {{ f.label }}
-            </button>
-          }
+        <div class="ep-stats">
+          <div class="ep-stat">
+            <span class="ep-stat-icon ep-stat-icon--amber"><mat-icon svgIcon="clock" /></span>
+            <span><small>Pending transfers</small><b>{{ pendingTx().length }}</b></span>
+          </div>
+          <div class="ep-stat">
+            <span class="ep-stat-icon ep-stat-icon--blue"><mat-icon svgIcon="trending-up" /></span>
+            <span><small>Amount to match</small><b>{{ formatMad(pendingTotal()) }}</b></span>
+          </div>
+          <div class="ep-stat">
+            <span class="ep-stat-icon ep-stat-icon--green"><mat-icon svgIcon="check-circle" /></span>
+            <span><small>Matched transfers</small><b>{{ matchedTx().length }}</b></span>
+          </div>
         </div>
 
-        <div class="demo-table-wrap">
-          <table class="demo-table ep-table-office">
-            <thead>
-              <tr>
-                <th scope="col">Reference</th>
-                <th scope="col">Student</th>
-                <th scope="col">Amount</th>
-                <th scope="col">Method</th>
-                <th scope="col">Status</th>
-                <th scope="col"><span class="demo-sr">Action</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (t of filteredTx(); track t[0]) {
-                <tr>
-                  <td><code>{{ t[0] }}</code></td>
-                  <td><b>{{ t[1] }}</b></td>
-                  <td class="num">{{ formatMad(t[2]) }}</td>
-                  <td>{{ t[3] }}</td>
-                  <td>
-                    <span class="demo-pill" [class]="t[4] === 'matched' ? 'demo-pill--ok' : 'demo-pill--warn'">
-                      {{ t[4] === 'matched' ? 'Matched' : 'Pending' }}
-                    </span>
-                  </td>
-                  <td class="ta-r">
-                    @if (t[4] === 'pending') {
-                      <button type="button" class="demo-btn demo-btn--ghost demo-btn--sm" (click)="match(t[0])">Match</button>
-                    }
-                  </td>
-                </tr>
-              } @empty {
-                <tr>
-                  <td colspan="6"><div class="demo-empty">Nothing here. Every transfer is matched.</div></td>
-                </tr>
+        <section class="ep-panel ep-ledger-panel">
+          <header class="ep-ledger-head">
+            <div>
+              <h5>Bank transfer ledger</h5>
+              <p>{{ filteredTx().length }} of {{ tx().length }} transactions</p>
+            </div>
+            <div class="ep-seg" role="group" aria-label="Filter transactions">
+              @for (f of filters; track f.key) {
+                <button
+                  type="button"
+                  [class.active]="filter() === f.key"
+                  [attr.aria-pressed]="filter() === f.key"
+                  (click)="filter.set(f.key)"
+                >
+                  {{ f.label }}
+                </button>
               }
-            </tbody>
-          </table>
-        </div>
-        <p class="demo-caption">Staff view · match pending bank transfers against student accounts.</p>
+            </div>
+          </header>
+          <div class="ep-ledger-scroll">
+            <table class="ep-ledger">
+              <thead>
+                <tr>
+                  <th scope="col">Reference</th>
+                  <th scope="col">Student</th>
+                  <th scope="col">Amount</th>
+                  <th scope="col">Method</th>
+                  <th scope="col">Status</th>
+                  <th scope="col"><span class="ep-sr">Action</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (t of filteredTx(); track t[0]) {
+                  <tr>
+                    <td><code>{{ t[0] }}</code></td>
+                    <td>
+                      <span class="ep-tx-student">
+                        <span class="ep-tx-ava">{{ initials(t[1]) }}</span>
+                        <b>{{ t[1] }}</b>
+                      </span>
+                    </td>
+                    <td class="ep-num">{{ formatMad(t[2]) }}</td>
+                    <td><span class="ep-method">{{ t[3] }}</span></td>
+                    <td>
+                      <span class="ep-pill" [class]="t[4] === 'matched' ? 'ep-pill ep-pill--ok' : 'ep-pill ep-pill--warn'">
+                        <i aria-hidden="true"></i>{{ t[4] === 'matched' ? 'Matched' : 'Pending' }}
+                      </span>
+                    </td>
+                    <td class="ep-td-action">
+                      @if (t[4] === 'pending') {
+                        <button type="button" class="ep-btn ep-btn--sm" (click)="match(t[0])">Match</button>
+                      } @else {
+                        <span class="ep-done-mark" aria-hidden="true"><mat-icon svgIcon="check" /></span>
+                      }
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="6"><div class="ep-empty">Nothing here. Every transfer is matched.</div></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <p class="ep-caption">Staff view · match pending bank transfers against student accounts.</p>
       }
     }
-  </div>
+  </main>
 </div>

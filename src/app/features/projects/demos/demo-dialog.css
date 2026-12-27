@@ -104,10 +104,23 @@
   overflow: auto;
   border: 1px solid var(--line-2);
   border-radius: 16px;
-  background: #f4f8f7;
+  background: #f4f6f2;
   box-shadow: var(--shadow-sm);
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  transition: background-color 0.25s ease;
+}
+
+.demo-frame--patients {
+  background: #f4f6f2;
+}
+
+.demo-frame--enset {
+  background: #f4f6fc;
+}
+
+.demo-frame--academy {
+  background: #131110;
 }
 
 .demo-screens {
@@ -135,113 +148,11 @@
     &.active {
       color: var(--ink);
 
-      .demo-thumb {
+      app-demo-thumb {
         box-shadow:
           0 0 0 2px var(--brand),
           0 8px 18px -10px rgba(0, 0, 0, 0.4);
       }
-    }
-  }
-}
-
-.demo-screen-label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding-left: 2px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-
-  b {
-    font: 600 10px/1 var(--font-mono);
-    color: var(--brand-ink);
-  }
-}
-
-.demo-thumb {
-  --thumb: #0b6e69;
-  --thumb-soft: #d9eeec;
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9.5;
-  border-radius: 9px;
-  overflow: hidden;
-  background: var(--thumb-soft);
-  transition: box-shadow 0.2s ease;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 23%;
-    background: var(--thumb);
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    left: 29%;
-    right: 7%;
-    top: 14%;
-    bottom: 0;
-    border-radius: 5px 5px 0 0;
-    background: #fff;
-    box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.28);
-  }
-
-  i {
-    position: absolute;
-    z-index: 2;
-    right: 14%;
-    height: 4px;
-    border-radius: 3px;
-    background: var(--thumb-soft);
-
-    &:nth-child(1) {
-      top: 30%;
-      width: 30%;
-    }
-    &:nth-child(2) {
-      top: 43%;
-      width: 44%;
-      right: 10%;
-    }
-    &:nth-child(3) {
-      top: 56%;
-      width: 24%;
-      right: 20%;
-      background: var(--thumb);
-      opacity: 0.5;
-    }
-  }
-
-  &.demo-thumb--enset {
-    --thumb: #2b4591;
-    --thumb-soft: #e3e8f7;
-  }
-
-  &.demo-thumb--academy {
-    --thumb: #a8431a;
-    --thumb-soft: #f7e3d7;
-  }
-
-  &.demo-thumb--academy-0 {
-    background: #a8431a;
-
-    &::before {
-      display: none;
-    }
-
-    &::after {
-      left: 8%;
-      top: 34%;
-      border-radius: 5px 5px 0 0;
-    }
-
-    i {
-      background: #f7e3d7;
     }
   }
 }

@@ -48,6 +48,7 @@ function initialClients(): Client[] {
   selector: 'app-academy-demo',
   imports: [MatIconModule],
   templateUrl: './academy-demo.html',
+  styleUrl: './academy-demo.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AcademyDemo extends DemoHost<Screen> {
