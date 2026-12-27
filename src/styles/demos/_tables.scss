@@ -1,0 +1,63 @@
+/* ---------------------------------------------------------------- */
+/* Tables                                                           */
+/* ---------------------------------------------------------------- */
+.demo-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--d-line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(10, 30, 30, 0.03);
+}
+
+.demo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--d-line);
+    background: #fbfcfc;
+    color: var(--d-mute);
+    font: 600 9.5px/1.3 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 10px 14px;
+    border-top: 1px solid var(--d-line);
+    color: var(--d-ink);
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  tbody tr:first-child td {
+    border-top: 0;
+  }
+
+  tbody tr:hover {
+    background: #fbfcfc;
+  }
+
+  td b {
+    font-weight: 650;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .ta-r {
+    text-align: right;
+  }
+
+  code {
+    color: var(--d-key);
+    font: 600 11.5px/1 var(--font-mono);
+  }
+}

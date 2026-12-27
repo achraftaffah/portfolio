@@ -1,0 +1,229 @@
+@if (screen() === 'site') {
+  <div class="ac-site">
+    <header class="ac-top">
+      <b class="ac-top-brand"><span class="ac-logo">A</span>Ajincodew Academy</b>
+      <button type="button" class="demo-btn demo-btn--ghost demo-btn--sm" (click)="go('dash')">
+        Open admin panel <mat-icon svgIcon="arrow-right" />
+      </button>
+    </header>
+
+    <section class="ac-hero">
+      <span class="ac-hero-tag">Cohort · January 2026</span>
+      <h4>Learn to code by building real things.</h4>
+      <p>Small groups, live reviews and projects you can show.</p>
+    </section>
+
+    <div class="ac-body">
+      @if (flash()) {
+        <p class="demo-flash" role="status">{{ flash() }}</p>
+      }
+
+      @if (pickedCourse(); as pc) {
+        <form class="demo-card ac-enrol" (submit)="enrol($event)">
+          <div class="ac-enrol-copy">
+            <h5>Enrol in {{ pc.name }}</h5>
+            <p class="demo-caption">{{ pc.len }} · {{ formatMad(pc.price) }} · live reviews</p>
+          </div>
+          <label>
+            <span class="ac-field-label">Your name</span>
+            <input name="student" maxlength="40" required [value]="enrolName()" (input)="onName($event)" />
+          </label>
+          <div class="ac-enrol-act">
+            <button type="submit" class="demo-btn">Enrol for {{ formatMad(pc.price) }}</button>
+            <button type="button" class="demo-btn demo-btn--ghost" (click)="pick.set(null)">Cancel</button>
+          </div>
+        </form>
+      }
+
+      <div class="ac-courses">
+        @for (c of liveCourses(); track c.id) {
+          <article class="ac-course">
+            <div class="ac-art" [class]="'ac-art ac-art--' + c.id" aria-hidden="true">{{ c.art }}</div>
+            <h5>{{ c.name }}</h5>
+            <p>{{ c.len }} · {{ c.n }} students</p>
+            <div class="ac-course-foot">
+              <b>{{ formatMad(c.price) }}</b>
+              <button type="button" class="demo-btn demo-btn--sm" (click)="pick.set(c.id)">Enrol</button>
+            </div>
+          </article>
+        } @empty {
+          <div class="demo-empty">No course is published right now. Open the admin panel to publish one.</div>
+        }
+      </div>
+      <p class="demo-caption">Simulated academy landing page · every enrolment updates the admin dashboard.</p>
+    </div>
+  </div>
+} @else {
+  <div class="ac-app">
+    <aside class="ac-side">
+      <div class="ac-brand">
+        <span class="ac-logo">A</span>
+        <span>Ajincodew</span>
+      </div>
+      <nav aria-label="Demo screens">
+        @for (s of screens; track s.id) {
+          <button type="button" [class.active]="screen() === s.id" (click)="go(s.id)">
+            <mat-icon [svgIcon]="s.icon" />
+            {{ s.label }}
+          </button>
+        }
+      </nav>
+      <div class="ac-user">
+        <span class="ac-ava">AT</span>
+        <span>
+          <b>Achraf Taffah</b>
+          <small>Founder · admin</small>
+        </span>
+      </div>
+    </aside>
+
+    <div class="ac-main">
+      @switch (screen()) {
+        @case ('dash') {
+          <header class="demo-head">
+            <div>
+              <span class="demo-eyebrow">Admin panel</span>
+              <h4>Dashboard</h4>
+            </div>
+            <span class="demo-chip"><span class="dot dot--live"></span>Live sample data</span>
+          </header>
+
+          <dl class="demo-facts">
+            <div><dt>Revenue this month</dt><dd>{{ formatMad(rev()[5]) }}</dd></div>
+            <div><dt>Students</dt><dd>{{ students() }}</dd></div>
+            <div><dt>Published courses</dt><dd>{{ liveCourses().length }}</dd></div>
+            <div><dt>Awaiting payment</dt><dd>{{ formatMad(pendingTotal()) }}</dd></div>
+          </dl>
+
+          <div class="demo-cols">
+            <section class="demo-card">
+              <h5>Revenue, MAD</h5>
+              <div class="ac-bars" role="img" [attr.aria-label]="'Monthly revenue. January: ' + formatMad(rev()[5])">
+                @for (n of rev(); track $index) {
+                  <div class="ac-bar" [title]="revLabels[$index] + ': ' + formatMad(n)">
+                    <span>{{ (n / 1000).toFixed(1) }}k</span>
+                    <i [style.height.%]="(n / maxRev()) * 100"></i>
+                    <small>{{ revLabels[$index] }}</small>
+                  </div>
+                }
+              </div>
+            </section>
+
+            <section class="demo-card">
+              <h5>Students by course</h5>
+              <ul class="ac-hbars">
+                @for (c of courses(); track c.id) {
+                  <li>
+                    <span>{{ c.name }}</span>
+                    <b>{{ c.n }}</b>
+                    <i [style.width.%]="(c.n / topStudents()) * 100"></i>
+                  </li>
+                }
+              </ul>
+            </section>
+          </div>
+        }
+
+        @case ('courses') {
+          <header class="demo-head">
+            <div>
+              <span class="demo-eyebrow">Catalogue</span>
+              <h4>Courses</h4>
+            </div>
+            <span class="demo-chip">{{ liveCourses().length }} of {{ courses().length }} published</span>
+          </header>
+
+          <div class="demo-table-wrap">
+            <table class="demo-table ac-table-courses">
+              <thead>
+                <tr>
+                  <th scope="col">Course</th>
+                  <th scope="col">Length</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Students</th>
+                  <th scope="col">Published</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (c of courses(); track c.id) {
+                  <tr>
+                    <td><b>{{ c.name }}</b></td>
+                    <td>{{ c.len }}</td>
+                    <td class="num">{{ formatMad(c.price) }}</td>
+                    <td class="num">{{ c.n }}</td>
+                    <td>
+                      <button
+                        type="button"
+                        class="ac-switch"
+                        role="switch"
+                        [attr.aria-checked]="c.on"
+                        [attr.aria-label]="'Publish ' + c.name"
+                        (click)="toggle(c.id)"
+                      >
+                        <i></i>
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">Unpublish a course, then open the landing page: it disappears from the public catalogue.</p>
+        }
+
+        @case ('payments') {
+          <header class="demo-head">
+            <div>
+              <span class="demo-eyebrow">Finance</span>
+              <h4>Clients and payments</h4>
+            </div>
+            <span class="demo-chip">{{ pendingClients().length }} unpaid · {{ formatMad(pendingTotal()) }}</span>
+          </header>
+
+          @if (flash()) {
+            <p class="demo-flash" role="status">{{ flash() }}</p>
+          }
+
+          <div class="demo-table-wrap">
+            <table class="demo-table ac-table-payments">
+              <thead>
+                <tr>
+                  <th scope="col">Client</th>
+                  <th scope="col">Course</th>
+                  <th scope="col">Amount</th>
+                  <th scope="col">Status</th>
+                  <th scope="col"><span class="demo-sr">Action</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (client of clients(); track client.id) {
+                  @let course = courseOf(client.c);
+                  <tr>
+                    <td>
+                      <b class="ac-person"><i>{{ initials(client.name) }}</i>{{ client.name }}</b>
+                    </td>
+                    <td>{{ course.name }}</td>
+                    <td class="num">{{ formatMad(course.price) }}</td>
+                    <td>
+                      <span class="demo-pill" [class]="client.paid ? 'demo-pill--ok' : 'demo-pill--warn'">
+                        {{ client.paid ? 'Paid' : 'Unpaid' }}
+                      </span>
+                    </td>
+                    <td class="ta-r">
+                      @if (!client.paid) {
+                        <button type="button" class="demo-btn demo-btn--ghost demo-btn--sm" (click)="markPaid(client.id)">
+                          Mark as paid
+                        </button>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">Marking a payment as received adds it to this month’s revenue on the dashboard.</p>
+        }
+      }
+    </div>
+  </div>
+}

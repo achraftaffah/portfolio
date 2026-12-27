@@ -1,0 +1,17 @@
+/* ==========================================================================
+   Global stylesheet entry point.
+
+   Every rule lives in a focused partial under src/styles/. They are imported
+   here in cascade order: demo styles first (as before), then Material theme,
+   design tokens, base elements, typography, controls, reveal animation,
+   Material/dialog overrides, and finally motion preferences.
+   ========================================================================== */
+@use './styles/demos';
+@use './styles/theme';
+@use './styles/tokens';
+@use './styles/base';
+@use './styles/typography';
+@use './styles/controls';
+@use './styles/reveal';
+@use './styles/material';
+@use './styles/motion';

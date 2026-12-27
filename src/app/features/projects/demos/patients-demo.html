@@ -1,0 +1,404 @@
+<div class="pt-app">
+  <aside class="pt-rail">
+    <div class="pt-logo" title="Vitalis Care">
+      <span class="pt-logo-mark"><mat-icon svgIcon="activity" /></span>
+      <span class="pt-logo-word">Vitalis</span>
+    </div>
+
+    <nav class="pt-nav" aria-label="Demo screens">
+      @for (s of screens; track s.id) {
+        <button
+          type="button"
+          [class.active]="screen() === s.id"
+          [attr.aria-current]="screen() === s.id ? 'page' : null"
+          (click)="go(s.id)"
+        >
+          <mat-icon [svgIcon]="s.icon" />
+          <span>{{ s.label }}</span>
+        </button>
+      }
+    </nav>
+
+    <div class="pt-rail-foot">
+      <span class="pt-ava pt-ava--doc" title="Dr. Nadia Chraibi">NC</span>
+    </div>
+  </aside>
+
+  <div class="pt-stage">
+    <header class="pt-topbar">
+      <div class="pt-clinic">
+        <span class="pt-clinic-dot" aria-hidden="true"></span>
+        <b>Clinique Atlas</b>
+        <span class="pt-clinic-sub">Casablanca · Internal medicine</span>
+      </div>
+      <div class="pt-shift">
+        <span class="pt-shift-date"><mat-icon svgIcon="calendar" /> Mon 12 Jan</span>
+        <span class="pt-shift-ready"><i aria-hidden="true"></i> Clinic open</span>
+        <span class="pt-doctor">
+          <span class="pt-ava pt-ava--sm">NC</span>
+          <span><b>Dr. Nadia Chraibi</b><small>Care team</small></span>
+        </span>
+      </div>
+    </header>
+
+    <div class="pt-body">
+      @let p = selected();
+
+      @switch (screen()) {
+        @case ('list') {
+          <section class="pt-head">
+            <div>
+              <span class="pt-eyebrow">Patients</span>
+              <h4>Patient directory</h4>
+              <p class="pt-sub">{{ patients().length }} records · {{ attention() }} need attention</p>
+            </div>
+            <label class="pt-search">
+              <mat-icon svgIcon="search" />
+              <span class="pt-sr">Search patients</span>
+              <input type="search" placeholder="Search name or allergy…" [value]="query()" (input)="onSearch($event)" />
+              <span class="pt-count">{{ filtered().length }}</span>
+            </label>
+          </section>
+
+          <div class="pt-directory">
+            <div class="pt-list" role="list" aria-label="Patient directory">
+              @for (row of filtered(); track row.id) {
+                <article class="pt-patient" role="listitem" [class.is-active]="row.id === p.id">
+                  <button
+                    type="button"
+                    class="pt-patient-main"
+                    [attr.aria-pressed]="row.id === p.id"
+                    (click)="selectPatient(row.id)"
+                  >
+                    <span class="pt-ava" [class.pt-ava--alert]="row.allergy !== 'None'">{{ initials(row.name) }}</span>
+                    <span class="pt-patient-txt">
+                      <b>{{ row.name }}</b>
+                      <small>
+                        {{ row.age }} {{ row.sex }} · {{ row.blood }} ·
+                        <span [class.pt-alert]="row.allergy !== 'None'">{{ row.allergy === 'None' ? 'No allergies' : row.allergy }}</span>
+                      </small>
+                    </span>
+                    <span class="pt-status" [class]="'pt-status pt-status--' + tone(row.state)">{{ row.state }}</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pt-open"
+                    (click)="openPatient(row.id)"
+                    [attr.aria-label]="'Open record for ' + row.name"
+                  >
+                    <mat-icon svgIcon="arrow-right" />
+                  </button>
+                </article>
+              } @empty {
+                <div class="pt-empty">No patient matches “{{ query() }}”. Try a name or an allergy.</div>
+              }
+            </div>
+
+            <aside class="pt-snapshot" aria-label="Selected patient summary">
+              <div class="pt-snap-hero">
+                <div class="pt-snap-top">
+                  <span class="pt-ava pt-ava--lg">{{ initials(p.name) }}</span>
+                  <span class="pt-status pt-status--on-dark">{{ p.state }}</span>
+                </div>
+                <h5>{{ p.name }}</h5>
+                <p>{{ p.age }} years · {{ p.sex === 'F' ? 'Female' : 'Male' }} · Blood {{ p.blood }}</p>
+                <div class="pt-snap-facts">
+                  <div><small>Last visit</small><b>{{ p.last }}</b></div>
+                  <div><small>Latest BP</small><b>{{ p.bp[5] }} <em>mmHg</em></b></div>
+                </div>
+              </div>
+
+              <div class="pt-snap-body">
+                <div class="pt-snap-vital">
+                  <div>
+                    <span class="pt-mini-label">Systolic trend</span>
+                    <b>{{ trendText() }}</b>
+                  </div>
+                  <svg class="pt-spark" viewBox="0 0 150 44" role="img" [attr.aria-label]="bpLabel()">
+                    <polyline [attr.points]="sparkPoints()" />
+                    <circle [attr.cx]="sparkX(5)" [attr.cy]="sparkY(p.bp[5])" r="3.5" />
+                  </svg>
+                </div>
+
+                @if (p.allergy !== 'None') {
+                  <p class="pt-alert-box">
+                    <mat-icon svgIcon="shield" />
+                    <span><b>Allergy alert</b> {{ p.allergy }}</span>
+                  </p>
+                } @else {
+                  <p class="pt-safe-box">
+                    <mat-icon svgIcon="check-circle" />
+                    <span>No known allergies</span>
+                  </p>
+                }
+
+                <div class="pt-snap-note">
+                  <span class="pt-mini-label">Latest note · {{ p.notes[0][0] }}</span>
+                  <p>{{ p.notes[0][1] }}</p>
+                </div>
+
+                <button type="button" class="pt-btn pt-btn--primary pt-btn--full" (click)="openPatient(p.id)">
+                  Open full record
+                  <mat-icon svgIcon="arrow-right" />
+                </button>
+              </div>
+            </aside>
+          </div>
+        }
+
+        @case ('record') {
+          <section class="pt-head pt-head--record">
+            <div>
+              <button type="button" class="pt-back" (click)="go('list')">
+                <mat-icon svgIcon="arrow-left" /> All patients
+              </button>
+              <h4>{{ p.name }}</h4>
+              <p class="pt-sub">
+                Patient #PT-00{{ p.id }} · {{ p.age }} {{ p.sex }} · Blood {{ p.blood }} · Last visit {{ p.last }}
+              </p>
+            </div>
+            <div class="pt-head-tags">
+              @if (p.allergy !== 'None') {
+                <span class="pt-alert-chip"><mat-icon svgIcon="shield" /> {{ p.allergy }} allergy</span>
+              }
+              <span class="pt-status" [class]="'pt-status pt-status--' + tone(p.state)">{{ p.state }}</span>
+            </div>
+          </section>
+
+          <div class="pt-record-grid">
+            <div class="pt-record-main">
+              <section class="pt-card pt-vitals">
+                <header class="pt-card-head">
+                  <div>
+                    <h5>Systolic blood pressure</h5>
+                    <p>Last six visits · mmHg</p>
+                  </div>
+                  <span class="pt-vital-now">{{ p.bp[5] }} <small>mmHg</small></span>
+                </header>
+                <svg class="pt-chart" viewBox="0 0 520 164" role="img" [attr.aria-label]="bpLabel()">
+                  <defs>
+                    <linearGradient id="pt-area" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0e7c7b" stop-opacity="0.26" />
+                      <stop offset="100%" stop-color="#0e7c7b" stop-opacity="0.02" />
+                    </linearGradient>
+                  </defs>
+                  <rect class="pt-band" x="36" [attr.y]="bandTop" width="464" [attr.height]="bandHeight" rx="6" />
+                  @for (n of gridLines; track n) {
+                    <line x1="36" [attr.y1]="bpY(n)" x2="500" [attr.y2]="bpY(n)" class="pt-grid" />
+                    <text x="28" [attr.y]="bpY(n) + 4" text-anchor="end">{{ n }}</text>
+                  }
+                  <path [attr.d]="bpArea()" fill="url(#pt-area)" />
+                  <polyline [attr.points]="bpPoints()" />
+                  @for (n of p.bp; track $index) {
+                    <circle [attr.cx]="bpX($index)" [attr.cy]="bpY(n)" [attr.r]="$last ? 5.5 : 4">
+                      <title>{{ n }} mmHg</title>
+                    </circle>
+                    <text [attr.x]="bpX($index)" y="156" text-anchor="middle">{{ months[$index] }}</text>
+                  }
+                  <text class="pt-bp-val" [attr.x]="bpX(5)" [attr.y]="bpY(p.bp[5]) - 13" text-anchor="middle">{{ p.bp[5] }}</text>
+                </svg>
+                <p class="pt-card-foot">Shaded band marks the 120–140 mmHg target range.</p>
+              </section>
+
+              <section class="pt-card pt-history">
+                <header class="pt-card-head">
+                  <div>
+                    <h5>Consultation history</h5>
+                    <p>{{ p.notes.length }} notes on file</p>
+                  </div>
+                </header>
+                <ul class="pt-timeline">
+                  @for (n of p.notes; track $index) {
+                    <li [class.is-latest]="$first">
+                      <span class="pt-timeline-dot" aria-hidden="true"></span>
+                      <time>{{ n[0] }}</time>
+                      <p>{{ n[1] }}</p>
+                    </li>
+                  }
+                </ul>
+              </section>
+            </div>
+
+            <aside class="pt-record-side">
+              <section class="pt-card pt-compose">
+                <h5>New consultation note</h5>
+                <form (submit)="saveNote($event)">
+                  <label>
+                    <span class="pt-sr">New consultation note</span>
+                    <textarea
+                      rows="4"
+                      maxlength="240"
+                      placeholder="Observations, treatment plan, follow-up…"
+                      [value]="note()"
+                      (input)="onNoteInput($event)"
+                    ></textarea>
+                  </label>
+                  <div class="pt-compose-foot">
+                    <small>{{ note().length }} / 240</small>
+                    <button type="submit" class="pt-btn pt-btn--primary pt-btn--sm">Save note</button>
+                  </div>
+                </form>
+                @if (flash()) {
+                  <p class="pt-flash" role="status"><mat-icon svgIcon="check-circle" /> {{ flash() }}</p>
+                }
+              </section>
+
+              <section class="pt-card pt-summary">
+                <h5>Patient summary</h5>
+                <dl class="pt-facts">
+                  <div><dt>Age</dt><dd>{{ p.age }} {{ p.sex }}</dd></div>
+                  <div><dt>Blood group</dt><dd>{{ p.blood }}</dd></div>
+                  <div><dt>Allergies</dt><dd [class.pt-alert]="p.allergy !== 'None'">{{ p.allergy }}</dd></div>
+                  <div><dt>Last visit</dt><dd>{{ p.last }}</dd></div>
+                </dl>
+              </section>
+            </aside>
+          </div>
+        }
+
+        @case ('schedule') {
+          <section class="pt-head">
+            <div>
+              <span class="pt-eyebrow">Schedule</span>
+              <h4>RT scheduling</h4>
+              <p class="pt-sub">Week of 12 January · booking for <b>{{ p.name }}</b></p>
+            </div>
+            <span class="pt-chip"><mat-icon svgIcon="calendar" /> 5 days · 5 slots</span>
+          </section>
+
+          @if (flash()) {
+            <p class="pt-flash pt-flash--standalone" role="status"><mat-icon svgIcon="check-circle" /> {{ flash() }}</p>
+          }
+
+          <section class="pt-card pt-cal-card">
+            <div class="pt-cal-scroll">
+              <div class="pt-cal">
+                <span class="pt-cal-corner">Time</span>
+                @for (d of days; track d) {
+                  <b class="pt-cal-day">{{ d }}</b>
+                }
+                @for (h of hours; track h; let r = $index) {
+                  <time class="pt-cal-time">{{ h }}</time>
+                  @for (d of days; track d; let c = $index) {
+                    @let who = slotPatient(c, r);
+                    @if (who) {
+                      <button
+                        type="button"
+                        class="pt-slot pt-slot--full"
+                        [class.pt-slot--mine]="who.id === p.id"
+                        (click)="toggleSlot(c, r)"
+                        [attr.aria-label]="
+                          d + ' ' + h + ', ' + who.name + (who.id === p.id ? ', your booking, click to cancel' : ', booked')
+                        "
+                      >
+                        <span class="pt-slot-ava">{{ initials(who.name) }}</span>
+                        <span class="pt-slot-txt">
+                          <b>{{ who.name }}</b>
+                          <small>{{ who.id === p.id ? 'Your booking · cancel' : 'Booked' }}</small>
+                        </span>
+                      </button>
+                    } @else {
+                      <button
+                        type="button"
+                        class="pt-slot pt-slot--free"
+                        (click)="toggleSlot(c, r)"
+                        [attr.aria-label]="'Book ' + d + ' at ' + h"
+                      >
+                        <span><mat-icon svgIcon="plus" /> Free</span>
+                      </button>
+                    }
+                  }
+                }
+              </div>
+            </div>
+            <footer class="pt-cal-legend">
+              <span><i class="pt-dot pt-dot--free"></i> Free</span>
+              <span><i class="pt-dot pt-dot--booked"></i> Booked</span>
+              <span><i class="pt-dot pt-dot--mine"></i> Your booking</span>
+              <small>Select a free slot to book {{ p.name }}; select it again to cancel.</small>
+            </footer>
+          </section>
+        }
+
+        @case ('billing') {
+          @let done = settled()[p.id];
+          @let info = payInfo();
+
+          <section class="pt-head">
+            <div>
+              <span class="pt-eyebrow">Billing</span>
+              <h4>Invoice for {{ p.name }}</h4>
+              <p class="pt-sub">Invoice #INV-2026-0{{ 148 + p.id }} · issued 12 Jan 2026</p>
+            </div>
+            <span class="pt-status" [class]="done ? 'pt-status pt-status--ok' : 'pt-status pt-status--warn'">
+              {{ done ? 'Settled' : 'Open' }}
+            </span>
+          </section>
+
+          <div class="pt-bill-grid">
+            <section class="pt-paper">
+              <header class="pt-paper-head">
+                <div class="pt-paper-brand">
+                  <span class="pt-logo-mark pt-logo-mark--sm"><mat-icon svgIcon="activity" /></span>
+                  <span><b>Vitalis Care</b><small>Clinique Atlas · Casablanca</small></span>
+                </div>
+                <span class="pt-paper-ref">INV-2026-0{{ 148 + p.id }}</span>
+              </header>
+              <div class="pt-paper-meta">
+                <div><small>Billed to</small><b>{{ p.name }}</b><span>Patient #PT-00{{ p.id }} · {{ p.blood }}</span></div>
+                <div><small>Visit</small><b>{{ p.last }}</b><span>Internal medicine</span></div>
+              </div>
+              <ul class="pt-paper-lines">
+                <li><span>Consultation</span><b>{{ formatMad(300) }}</b></li>
+                <li><span>Tests and follow-up</span><b>{{ formatMad(p.fee - 300) }}</b></li>
+              </ul>
+              <div class="pt-paper-total"><span>Total due</span><b>{{ formatMad(p.fee) }}</b></div>
+            </section>
+
+            <section class="pt-card pt-pay">
+              @if (done) {
+                <div class="pt-paid">
+                  <span class="pt-paid-icon"><mat-icon svgIcon="check-circle" /></span>
+                  <h5>Invoice settled</h5>
+                  <p>Paid by {{ payLabel(done) }}. The record has been updated.</p>
+                  <button type="button" class="pt-btn pt-btn--ghost" (click)="reopen()">Reopen invoice</button>
+                </div>
+              } @else {
+                <header class="pt-card-head">
+                  <div>
+                    <h5>Payment method</h5>
+                    <p>Choose how this invoice is covered.</p>
+                  </div>
+                </header>
+                <div class="pt-methods" role="group" aria-label="Payment method">
+                  @for (opt of payOptions; track opt.key) {
+                    <button
+                      type="button"
+                      class="pt-method"
+                      [class.is-active]="pay() === opt.key"
+                      [attr.aria-pressed]="pay() === opt.key"
+                      (click)="pay.set(opt.key)"
+                    >
+                      <span class="pt-radio" aria-hidden="true"></span>
+                      <span class="pt-method-txt">
+                        <b>{{ opt.label }}</b>
+                        <small>{{ payDesc(opt.key) }}</small>
+                      </span>
+                    </button>
+                  }
+                </div>
+                <ul class="pt-split">
+                  <li><span>Patient pays</span><b>{{ formatMad(info.own) }}</b></li>
+                  <li><span>Insurer pays</span><b>{{ formatMad(info.ins) }}</b></li>
+                </ul>
+                <button type="button" class="pt-btn pt-btn--primary pt-btn--full" (click)="settle()">
+                  Settle invoice · {{ formatMad(info.own) }}
+                </button>
+              }
+            </section>
+          </div>
+        }
+      }
+    </div>
+  </div>
+</div>

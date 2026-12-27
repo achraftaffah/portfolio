@@ -1,0 +1,275 @@
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+
+  --font-display: 'Inter Tight Variable', 'Inter Tight', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* dark theme (default) */
+  --bg: #07100b;
+  --bg-2: #0a150f;
+  --surface: #0e1b14;
+  --surface-2: #13241b;
+  --surface-3: #1a2f23;
+  --ink: #f2f6f0;
+  --ink-2: #b9c8bd;
+  --mute: #84978b;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-2: rgba(255, 255, 255, 0.16);
+
+  --brand: #c6f36b;
+  --brand-2: #d9ff92;
+  --on-brand: #0b1a07;
+  --brand-ink: #c6f36b;
+  --brand-soft: rgba(198, 243, 107, 0.12);
+  --brand-line: rgba(198, 243, 107, 0.35);
+  --primary-container: #254014;
+  --on-primary-container: #e2ffb4;
+
+  --green: #2fae75;
+  --green-soft: rgba(47, 174, 117, 0.14);
+  --danger: #ff8f80;
+  --warn: #f4c76b;
+  --info: #86b9ff;
+
+  --hero-bg: #07120c;
+  --hero-ink: #f4f8f2;
+  --hero-mute: #9db2a5;
+  --hero-lead: #a9beb1;
+  --hero-line: rgba(255, 255, 255, 0.1);
+  --hero-line-strong: rgba(255, 255, 255, 0.22);
+  --hero-grid: rgba(255, 255, 255, 0.035);
+  --hero-float-bg: rgba(10, 24, 17, 0.86);
+  --hero-float-border: rgba(255, 255, 255, 0.13);
+  --hero-avatar-border: rgba(255, 255, 255, 0.55);
+  --hero-avatar-ring: rgba(255, 255, 255, 0.08);
+  --hero-tab-mute: #73907e;
+  --hero-tab-active: #fff;
+  --hero-line-num: #3e5c4a;
+  --hero-marquee-bg: rgba(3, 9, 6, 0.55);
+  --hero-marquee-ink: #b8c9bd;
+  --hero-avail-ink: #d6fb8f;
+  --hero-icon-soft: rgba(47, 174, 117, 0.2);
+  --hero-icon-soft-ink: #7ce0af;
+  --hero-glow-a: radial-gradient(circle, rgba(40, 168, 110, 0.38) 0%, rgba(16, 74, 48, 0.2) 42%, transparent 70%);
+  --hero-glow-b: radial-gradient(circle, rgba(198, 243, 107, 0.14) 0%, transparent 68%);
+  --code-bg: #050c08;
+  --code-head: #0b1811;
+  --code-line: #203126;
+  --code-ink: #e2ece5;
+  --code-mute: #7b9685;
+  /* Hero code window syntax */
+  --code-k: #f0b48a;
+  --code-a: #ebd27e;
+  --code-s: #9bdcb2;
+  --code-t: #a9cde8;
+  --code-c: #779482;
+  /* Performance lab SQL / Java blocks */
+  --perf-code-k: #c6f36b;
+  --perf-code-s: #9ecbff;
+  --perf-code-c: #6f8c79;
+  --perf-code-bad: #ff8f80;
+  --perf-code-ok: #7fe0b0;
+  /* Contact panel */
+  --panel-bg: #07120c;
+  --panel-border: rgba(255, 255, 255, 0.1);
+  --panel-grid: rgba(255, 255, 255, 0.045);
+  --panel-card: rgba(7, 22, 14, 0.72);
+  --panel-card-border: rgba(255, 255, 255, 0.12);
+  --panel-card-inset: rgba(255, 255, 255, 0.06);
+  --panel-card-shadow: 0 34px 70px -40px rgba(0, 0, 0, 0.9);
+  --panel-item-bg: rgba(255, 255, 255, 0.035);
+  --panel-item-hover: rgba(255, 255, 255, 0.055);
+  --panel-copy-bg: rgba(5, 15, 10, 0.5);
+  --panel-badge-bg: rgba(255, 255, 255, 0.04);
+  --panel-field: rgba(3, 10, 6, 0.55);
+  --panel-field-focus: rgba(3, 10, 6, 0.72);
+  --panel-field-ink: #f4f8f2;
+  --panel-placeholder: #6d8677;
+  --panel-option-bg: #0b1811;
+  --panel-option-ink: #f2f6f0;
+  --panel-ink: #f4f8f2;
+  --panel-ink-2: #b6c9bc;
+  --panel-mute: #8ea497;
+  --panel-lime: #c6f36b;
+  --panel-lime-2: #d9ff92;
+  --panel-on-lime: #0b1a07;
+  --panel-danger: #ff9d8f;
+  --panel-warn: #f4c76b;
+  --panel-alert-ink: #f3d2cc;
+  --footer-bg: #060e09;
+  --footer-glow: rgba(198, 243, 107, 0.13);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 24px 60px -28px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 40px 100px -24px rgba(0, 0, 0, 0.85);
+  --glow: 0 0 0 1px rgba(198, 243, 107, 0.25), 0 20px 60px -24px rgba(198, 243, 107, 0.35);
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --header-h: 74px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --maxw: 1260px;
+
+  /* Map Material system tokens onto our palette so every Material component matches. */
+  --mat-sys-primary: var(--brand);
+  --mat-sys-on-primary: var(--on-brand);
+  --mat-sys-primary-container: var(--primary-container);
+  --mat-sys-on-primary-container: var(--on-primary-container);
+  --mat-sys-secondary: var(--brand-2);
+  --mat-sys-on-secondary: var(--on-brand);
+  --mat-sys-tertiary: var(--green);
+  --mat-sys-on-tertiary: #04150c;
+  --mat-sys-surface: var(--surface);
+  --mat-sys-on-surface: var(--ink);
+  --mat-sys-surface-dim: var(--bg);
+  --mat-sys-surface-bright: var(--surface-3);
+  --mat-sys-surface-container-lowest: var(--bg);
+  --mat-sys-surface-container-low: var(--surface);
+  --mat-sys-surface-container: var(--surface);
+  --mat-sys-surface-container-high: var(--surface-2);
+  --mat-sys-surface-container-highest: var(--surface-3);
+  --mat-sys-surface-variant: var(--surface-2);
+  --mat-sys-on-surface-variant: var(--ink-2);
+  --mat-sys-outline: var(--mute);
+  --mat-sys-outline-variant: var(--line-2);
+  --mat-sys-error: var(--danger);
+  --mat-sys-on-error: #2a0905;
+  --mat-sys-inverse-surface: var(--ink);
+  --mat-sys-inverse-on-surface: var(--bg);
+  --mat-sys-scrim: #000;
+  --mat-sys-shadow: #000;
+  --mat-sys-background: var(--bg);
+  --mat-sys-on-background: var(--ink);
+  --mat-sys-corner-extra-small: 8px;
+  --mat-sys-corner-small: 10px;
+  --mat-sys-corner-medium: 14px;
+  --mat-sys-corner-large: 20px;
+  --mat-sys-corner-extra-large: 28px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Neutral paper palette with a deep green accent for strong contrast. */
+  --bg: #f6f7f5;
+  --bg-2: #eef0ec;
+  --surface: #ffffff;
+  --surface-2: #f3f5f2;
+  --surface-3: #e7eae5;
+  --ink: #0c1511;
+  --ink-2: #34433a;
+  --mute: #5d6c62;
+  --line: rgba(12, 21, 17, 0.09);
+  --line-2: rgba(12, 21, 17, 0.18);
+
+  --brand: #0f6b3d;
+  --brand-2: #0b5731;
+  --on-brand: #f7fbf8;
+  --brand-ink: #0d6539;
+  --brand-soft: rgba(15, 107, 61, 0.08);
+  --brand-line: rgba(15, 107, 61, 0.28);
+  --primary-container: #dcefe2;
+  --on-primary-container: #07301c;
+
+  --green: #14784c;
+  --green-soft: rgba(20, 120, 76, 0.1);
+  --danger: #b0372a;
+  --warn: #8a5c00;
+  --info: #1d5d9e;
+
+  --shadow-sm: 0 1px 2px rgba(12, 21, 17, 0.05), 0 6px 18px -12px rgba(12, 21, 17, 0.22);
+  --shadow-md: 0 18px 40px -26px rgba(12, 21, 17, 0.3);
+  --shadow-lg: 0 30px 70px -30px rgba(12, 21, 17, 0.35);
+  --glow: 0 0 0 1px rgba(15, 107, 61, 0.2), 0 16px 40px -22px rgba(15, 107, 61, 0.28);
+
+  /* Light hero + light code surfaces */
+  --hero-bg: #f0f5ef;
+  --hero-ink: #0c1511;
+  --hero-mute: #5d6c62;
+  --hero-lead: #44564b;
+  --hero-line: rgba(12, 21, 17, 0.1);
+  --hero-line-strong: rgba(12, 21, 17, 0.2);
+  --hero-grid: rgba(12, 21, 17, 0.045);
+  --hero-float-bg: rgba(255, 255, 255, 0.94);
+  --hero-float-border: rgba(12, 21, 17, 0.1);
+  --hero-avatar-border: #ffffff;
+  --hero-avatar-ring: rgba(12, 21, 17, 0.1);
+  --hero-tab-mute: #5d6c62;
+  --hero-tab-active: #0c1511;
+  --hero-line-num: #8a998e;
+  --hero-marquee-bg: #e8eee9;
+  --hero-marquee-ink: #34433a;
+  --hero-avail-ink: #0d6539;
+  --hero-icon-soft: rgba(20, 120, 76, 0.12);
+  --hero-icon-soft-ink: #14784c;
+  --hero-glow-a: radial-gradient(circle, rgba(47, 174, 117, 0.2) 0%, rgba(47, 174, 117, 0.06) 45%, transparent 70%);
+  --hero-glow-b: radial-gradient(circle, rgba(15, 107, 61, 0.1) 0%, transparent 68%);
+  --code-bg: #ffffff;
+  --code-head: #f2f6f1;
+  --code-line: #d9e2da;
+  --code-ink: #1a2b22;
+  --code-mute: #5d6c62;
+  --code-k: #b45309;
+  --code-a: #8a5c00;
+  --code-s: #0f6b3d;
+  --code-t: #1d5d9e;
+  --code-c: #6b7d71;
+  --perf-code-k: #0f6b3d;
+  --perf-code-s: #1d5d9e;
+  --perf-code-c: #6b7d71;
+  --perf-code-bad: #b0372a;
+  --perf-code-ok: #0f6b3d;
+  /* Light contact panel & footer */
+  --panel-bg: #ffffff;
+  --panel-border: rgba(12, 21, 17, 0.08);
+  --panel-grid: rgba(15, 107, 61, 0.055);
+  --panel-card: #f3f6f3;
+  --panel-card-border: rgba(12, 21, 17, 0.08);
+  --panel-card-inset: rgba(255, 255, 255, 0.85);
+  --panel-card-shadow: 0 24px 50px -34px rgba(12, 21, 17, 0.35);
+  --panel-item-bg: #f6f8f6;
+  --panel-item-hover: #ffffff;
+  --panel-copy-bg: #ffffff;
+  --panel-badge-bg: #ffffff;
+  --panel-field: #ffffff;
+  --panel-field-focus: #ffffff;
+  --panel-field-ink: #0c1511;
+  --panel-placeholder: #7b8a80;
+  --panel-option-bg: #ffffff;
+  --panel-option-ink: #0c1511;
+  --panel-ink: #0c1511;
+  --panel-ink-2: #34433a;
+  --panel-mute: #5d6c62;
+  --panel-lime: #0d6539;
+  --panel-lime-2: #0b5731;
+  --panel-on-lime: #f7fbf8;
+  --panel-danger: #b0372a;
+  --panel-warn: #8a5c00;
+  --panel-alert-ink: #7a231a;
+  --footer-bg: #eef1ee;
+  --footer-glow: rgba(15, 107, 61, 0.08);
+}
+
+:root[data-theme='light'] body::after {
+  opacity: 0.015;
+}
+
+:root[data-theme='light'] .boot {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:root[data-theme='light'] .boot-mark {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+:root[data-theme='light'] .boot-text {
+  color: var(--mute);
+}

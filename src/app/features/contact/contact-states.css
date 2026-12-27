@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Success state
+   ========================================================================== */
+.form-done {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  min-height: 470px;
+  padding: 20px 8px;
+  text-align: center;
+  outline: none;
+  animation: done-in 0.45s var(--ease) both;
+
+  h3 {
+    margin: 12px 0 0;
+    max-width: 22ch;
+    color: var(--cp-ink);
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 42ch;
+    margin: 2px 0 14px;
+    color: var(--cp-ink-2);
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+}
+
+@keyframes done-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.done-check {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+  box-shadow:
+    0 0 0 8px var(--brand-soft),
+    0 22px 44px -18px color-mix(in srgb, var(--brand) 55%, transparent);
+
+  mat-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 34px;
+  }
+}
+
+.btn-again {
+  border: 1px solid var(--cp-line-2);
+  background: transparent;
+  color: var(--cp-ink);
+
+  mat-icon {
+    width: 17px;
+    height: 17px;
+    font-size: 17px;
+  }
+
+  &:hover {
+    border-color: var(--cp-lime);
+    color: var(--cp-lime);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+  }
+}

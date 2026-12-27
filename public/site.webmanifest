@@ -1,0 +1,13 @@
+{
+  "name": "Achraf Taffah — Backend Engineer",
+  "short_name": "Achraf Taffah",
+  "description": "Java & Spring Boot backend engineer building microservices that hold up under load.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07100B",
+  "theme_color": "#0B1F16",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "img/achraf.jpg", "sizes": "120x120", "type": "image/jpeg" }
+  ]
+}

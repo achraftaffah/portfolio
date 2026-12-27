@@ -1,0 +1,94 @@
+<section class="section performance" id="performance" aria-labelledby="performance-title">
+  <div class="container">
+    <div class="perf-grid">
+      <div class="section-head" appReveal>
+        <p class="kicker">03 · Performance lab</p>
+        <h2 id="performance-title">How I hunt a slow endpoint</h2>
+        <p class="sub">
+          A slow API is a story with clues. Instead of handing you the answer, I built a sandbox where you can
+          <b>measure a real N+1 incident</b>, explain the query plan, change the schema and the code, then prove the
+          fix under the same load test.
+        </p>
+
+        <ul class="perf-points" aria-label="What you can do in the lab">
+          <li>
+            <mat-icon svgIcon="activity" />
+            <span>Replay a slow request and read its SQL log.</span>
+          </li>
+          <li>
+            <mat-icon svgIcon="search" />
+            <span>Inspect <b>EXPLAIN (ANALYZE, BUFFERS)</b> — Seq Scan vs Index Scan.</span>
+          </li>
+          <li>
+            <mat-icon svgIcon="key" />
+            <span>Create the missing index, rewrite the query, re-run the benchmark.</span>
+          </li>
+        </ul>
+
+        <div class="perf-cta">
+          <button type="button" class="btn btn--primary btn--lg" (click)="openLab()">
+            <mat-icon svgIcon="terminal" />
+            Enter the performance lab
+          </button>
+          <span class="perf-cta-note">Sandbox DB · no signup · ~3 min</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="perf-entry"
+        appReveal
+        [delay]="90"
+        (click)="openLab()"
+        aria-label="Open the performance lab: slow orders API incident"
+      >
+        <span class="perf-entry-top">
+          <span class="perf-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="perf-entry-env">orders-db · PostgreSQL 16</span>
+          <span class="perf-entry-live"><i class="dot dot--live"></i>Incident #482</span>
+        </span>
+
+        <span class="perf-entry-req">
+          <span class="perf-verb">GET</span>
+          <code>/api/v1/orders?page=2&amp;size=100</code>
+        </span>
+
+        <span class="perf-entry-metrics">
+          <span class="perf-entry-metric perf-entry-metric--bad">
+            <small>p95 latency</small>
+            <b>1,840<em>ms</em></b>
+            <i>budget 300 ms</i>
+          </span>
+          <span class="perf-entry-metric">
+            <small>Queries</small>
+            <b>101</b>
+            <i>for one page</i>
+          </span>
+          <span class="perf-entry-metric">
+            <small>DB time</small>
+            <b>97<em>%</em></b>
+            <i>CPU near idle</i>
+          </span>
+        </span>
+
+        <span class="perf-entry-wave" aria-hidden="true">
+          @for (bar of bars; track $index) {
+            <i [style.height.%]="bar"></i>
+          }
+        </span>
+
+        <span class="perf-entry-foot">
+          <span class="perf-entry-steps">
+            <i>01</i>Reproduce
+            <i>02</i>Explain
+            <i>03</i>Fix
+          </span>
+          <span class="perf-entry-go">
+            Open the lab
+            <mat-icon svgIcon="arrow-right" />
+          </span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>

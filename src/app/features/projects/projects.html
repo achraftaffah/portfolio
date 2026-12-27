@@ -1,0 +1,312 @@
+<section class="section projects" id="projects" aria-labelledby="proj-title">
+  <div class="container">
+    <div class="projects-head" appReveal>
+      <div class="section-head">
+        <p class="kicker">01 · Selected work</p>
+        <h2 id="proj-title">Projects you can try</h2>
+        <p class="sub">
+          Three working demos, sampled from real products I’ve built and shipped. Open one and click around —
+          <b>they run right in your browser.</b>
+        </p>
+      </div>
+      <div class="projects-hint">
+        <span class="hint-orb"><mat-icon svgIcon="sparkles" /></span>
+        <span>
+          <b>No signup, no setup</b>
+          <small>Simulated screens with realistic sample data.</small>
+        </span>
+      </div>
+    </div>
+
+    <div class="projects-bento">
+      <!-- Patient records: feature card -->
+      <article class="project-card project-card--feature" appReveal>
+        <div class="project-preview project-preview--patients">
+          <div class="pv pv--patients" aria-hidden="true">
+            <div class="pv-chrome">
+              <span class="pv-dots"><i></i><i></i><i></i></span>
+              <span class="pv-url"><mat-icon svgIcon="lock" />app.medrecord.io/patients</span>
+              <span class="pv-tag pv-tag--live"><i></i>Production</span>
+            </div>
+            <div class="pv-body">
+              <div class="pv-side">
+                <div class="pv-side-brand">
+                  <span class="pv-mark"><mat-icon svgIcon="activity" /></span>
+                  <span>medrecord</span>
+                </div>
+                <div class="pv-nav">
+                  <span class="on"><mat-icon svgIcon="users" />Patients</span>
+                  <span><mat-icon svgIcon="calendar" />Schedule</span>
+                  <span><mat-icon svgIcon="file-text" />Records</span>
+                  <span><mat-icon svgIcon="credit-card" />Billing</span>
+                </div>
+                <div class="pv-side-user">
+                  <span class="pv-ava">NC</span>
+                  <span><b>Dr. N. Chraibi</b><small>Care team</small></span>
+                </div>
+              </div>
+              <div class="pv-main">
+                <div class="pv-head">
+                  <span><small>Patient directory</small><b>Good morning, Dr. Chraibi</b></span>
+                  <span class="pv-cta">+ New patient</span>
+                </div>
+                <div class="pv-kpis">
+                  <span><small>Active patients</small><b>1,284</b><i>+4.2% this month</i></span>
+                  <span><small>Visits today</small><b>32</b><i>6 waiting</i></span>
+                  <span><small>To review</small><b>4</b><i>2 lab results</i></span>
+                </div>
+                <div class="pv-split">
+                  <div class="pv-list">
+                    <div class="pv-row pv-row--head">
+                      <span>Patient</span><span>Status</span>
+                    </div>
+                    <div class="pv-row">
+                      <span class="pv-who"><i class="pv-ava pv-ava--soft">SB</i><span><b>Salma Benjelloun</b><small>47 F · A+</small></span></span>
+                      <span><em class="pv-pill pv-pill--amber">Follow-up</em></span>
+                    </div>
+                    <div class="pv-row">
+                      <span class="pv-who"><i class="pv-ava pv-ava--soft">YA</i><span><b>Youssef Amrani</b><small>62 M · O+</small></span></span>
+                      <span><em class="pv-pill pv-pill--blue">Lab pending</em></span>
+                    </div>
+                    <div class="pv-row">
+                      <span class="pv-who"><i class="pv-ava pv-ava--soft">IO</i><span><b>Imane Ouazzani</b><small>29 F · B-</small></span></span>
+                      <span><em class="pv-pill pv-pill--green">Stable</em></span>
+                    </div>
+                    <div class="pv-row">
+                      <span class="pv-who"><i class="pv-ava pv-ava--soft">HT</i><span><b>Hamza Tazi</b><small>35 M · AB+</small></span></span>
+                      <span><em class="pv-pill pv-pill--green">Stable</em></span>
+                    </div>
+                  </div>
+                  <aside class="pv-spot">
+                    <div class="pv-spot-top">
+                      <span class="pv-ava pv-ava--soft pv-ava--lg">SB</span>
+                      <span><b>Salma Benjelloun</b><small>47 F · A+ · follow-up</small></span>
+                    </div>
+                    <div class="pv-vitals">
+                      <span><small>Blood pressure</small><b>128/82</b></span>
+                      <span><small>Heart rate</small><b>72 bpm</b></span>
+                    </div>
+                    <svg class="pv-spark" viewBox="0 0 200 44" preserveAspectRatio="none">
+                      <path class="pv-spark-area" d="M0,30 C18,24 32,34 50,26 S82,18 102,24 136,12 160,22 184,11 200,16 L200,44 L0,44 Z" />
+                      <path class="pv-spark-line" d="M0,30 C18,24 32,34 50,26 S82,18 102,24 136,12 160,22 184,11 200,16" />
+                      <circle class="pv-spark-dot" cx="199" cy="16" r="3.5" />
+                    </svg>
+                    <div class="pv-alert"><mat-icon svgIcon="shield" /><span>Allergy on file · <b>Penicillin</b></span></div>
+                    <div class="pv-spot-foot"><span>Next visit</span><b>08 Jan · 10:00</b></div>
+                  </aside>
+                </div>
+                <div class="pv-agenda">
+                  <span>Today · 3 visits</span>
+                  <div class="pv-agenda-items">
+                    <span><b>09:30</b> Salma B. <i>Follow-up</i></span>
+                    <span><b>11:00</b> Youssef A. <i>Lab review</i></span>
+                    <span><b>14:30</b> Hamza T. <i>Consult</i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pv-float">
+            <span class="pv-float-ico"><mat-icon svgIcon="shield" /></span>
+            <span><b>All services UP</b><small>db · kafka · keycloak</small></span>
+          </div>
+          <span class="preview-open"><mat-icon svgIcon="play" />Open interactive demo</span>
+          <button
+            type="button"
+            class="preview-hit"
+            (click)="openDemo('patients')"
+            [attr.aria-label]="'Open the ' + demos.patients.title + ' interactive demo'"
+          ></button>
+        </div>
+
+        <app-project-copy
+          [demo]="demos.patients"
+          category="SaaS · Healthcare" [featured]="true"
+          (tryDemo)="openDemo('patients')"
+        />
+      </article>
+
+      <!-- ENSET: half card -->
+      <article class="project-card" appReveal [delay]="80">
+        <div class="project-preview project-preview--enset">
+          <div class="pv pv--enset" aria-hidden="true">
+            <div class="pv-env">
+              <span class="pv-env-tag"><mat-icon svgIcon="graduation" />ENSET Payments · Student portal</span>
+              <span class="pv-fee-chip">
+                <small>Left to pay</small>
+                <b>8,880 <i>MAD</i></b>
+                <span class="pv-fee-bar"><i></i></span>
+              </span>
+              <div class="pv-bank-card">
+                <div class="pv-bc-top">
+                  <span class="pv-bc-brand"><i>E</i>ENSET</span>
+                  <mat-icon svgIcon="shield" />
+                </div>
+                <span class="pv-bc-chip"></span>
+                <b>4000 •••• •••• 0077</b>
+                <div class="pv-bc-foot">
+                  <span><small>Card holder</small>ZINEB LAHLOU</span>
+                  <span><small>Expires</small>09/28</span>
+                </div>
+              </div>
+              <div class="pv-verify">
+                <div class="pv-verify-head">
+                  <span class="pv-verify-ico"><mat-icon svgIcon="lock" /></span>
+                  <span><b>Bank verification</b><small>3-D Secure · 4,250 MAD</small></span>
+                </div>
+                <div class="pv-otp"><i>4</i><i>8</i><i>2</i><i>1</i></div>
+                <div class="pv-verify-foot">
+                  <span><small>Paying</small><b>Tuition, instalment 2</b></span>
+                  <span class="pv-verify-btn">Confirm payment</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pv-float pv-float--enset">
+            <span class="pv-float-ico"><mat-icon svgIcon="lock" /></span>
+            <span><b>Bank verification</b><small>3-D Secure · sample code 4821</small></span>
+          </div>
+          <span class="preview-open"><mat-icon svgIcon="play" />Open interactive demo</span>
+          <button
+            type="button"
+            class="preview-hit"
+            (click)="openDemo('enset')"
+            [attr.aria-label]="'Open the ' + demos.enset.title + ' interactive demo'"
+          ></button>
+        </div>
+
+        <app-project-copy
+          [demo]="demos.enset"
+          category="Fintech · Education"
+          (tryDemo)="openDemo('enset')"
+        />
+      </article>
+
+      <!-- Academy: half card -->
+      <article class="project-card" appReveal [delay]="140">
+        <div class="project-preview project-preview--academy">
+          <div class="pv pv--academy" aria-hidden="true">
+            <div class="pv-poster">
+              <div class="pv-poster-nav">
+                <span class="pv-side-brand"><span class="pv-mark">A</span>Ajincodew Academy</span>
+                <span class="pv-ac-links">Courses&nbsp;&nbsp;·&nbsp;&nbsp;Mentors&nbsp;&nbsp;·&nbsp;&nbsp;Pricing</span>
+                <span class="pv-cta pv-cta--dark">Enrol now</span>
+              </div>
+              <div class="pv-poster-hero">
+                <span class="pv-ac-tag">Cohort · January 2026</span>
+                <b>Learn to code by<br />building real things.</b>
+                <div class="pv-ac-stats">
+                  <span><b>4.9/5</b><small>mentor rating</small></span>
+                  <span><b>92</b><small>students</small></span>
+                  <span><b>3</b><small>live courses</small></span>
+                </div>
+              </div>
+              <div class="pv-ac-cards">
+                <span class="pv-course">
+                  <i class="pv-art">&#123; &#125;</i>
+                  <b>Java from zero</b>
+                  <small>8 weeks · 34 students</small>
+                  <em>890 MAD</em>
+                </span>
+                <span class="pv-course">
+                  <i class="pv-art pv-art--2">/api</i>
+                  <b>Spring Boot APIs</b>
+                  <small>6 weeks · 27 students</small>
+                  <em>1,150 MAD</em>
+                </span>
+                <span class="pv-course">
+                  <i class="pv-art pv-art--3">&lt;ng&gt;</i>
+                  <b>Angular in practice</b>
+                  <small>5 weeks · 19 students</small>
+                  <em>940 MAD</em>
+                </span>
+              </div>
+              <div class="pv-poster-foot">
+                <span class="pv-ava-stack"><i>IM</i><i>HK</i><i>OF</i></span>
+                <span><b>92 students</b><small>learning in small cohorts</small></span>
+              </div>
+            </div>
+          </div>
+          <div class="pv-float pv-float--academy">
+            <span class="pv-float-ico"><mat-icon svgIcon="bar-chart" /></span>
+            <span><b>13,960 MAD</b><small>revenue this month</small></span>
+          </div>
+          <span class="preview-open"><mat-icon svgIcon="play" />Open interactive demo</span>
+          <button
+            type="button"
+            class="preview-hit"
+            (click)="openDemo('academy')"
+            [attr.aria-label]="'Open the ' + demos.academy.title + ' interactive demo'"
+          ></button>
+        </div>
+
+        <app-project-copy
+          [demo]="demos.academy"
+          category="EdTech · Creator business"
+          (tryDemo)="openDemo('academy')"
+        />
+      </article>
+
+      <!-- Enterprise platform -->
+      <article class="enterprise-card" appReveal [delay]="80">
+        <div class="enterprise-copy">
+          <p class="kicker">Enterprise platform</p>
+          <h3>{{ enterprise.title }}</h3>
+          <p class="enterprise-org">{{ enterprise.org }}</p>
+          @for (paragraph of enterprise.paragraphs; track $index) {
+            <p class="enterprise-text">{{ paragraph }}</p>
+          }
+          <ul class="tag-list enterprise-tags" aria-label="Built with">
+            @for (tag of enterprise.tags; track tag) {
+              <li>{{ tag }}</li>
+            }
+          </ul>
+        </div>
+
+        <figure class="sys-diagram">
+          <div class="sys-layer">
+            <div class="sys-node">
+              <span class="sys-ico"><mat-icon svgIcon="radio" /></span>
+              <span><b>PACS</b><small>Imaging archive</small></span>
+            </div>
+            <div class="sys-node">
+              <span class="sys-ico"><mat-icon svgIcon="activity" /></span>
+              <span><b>RIS</b><small>Radiology system</small></span>
+            </div>
+          </div>
+          <div class="sys-wire"><span>DICOM</span></div>
+          <div class="sys-core">
+            <span class="sys-core-badge"><span class="dot dot--live"></span>Clinical core</span>
+            <b>Radiotherapy module</b>
+            <small>Treatment plans · RT sessions</small>
+            <div class="sys-core-tags"><span>Java</span><span>Spring Boot</span><span>Microservices</span></div>
+          </div>
+          <div class="sys-wire"><span>REST &amp; SQL</span></div>
+          <div class="sys-layer">
+            <div class="sys-node">
+              <span class="sys-ico"><mat-icon svgIcon="server" /></span>
+              <span><b>HIS v2</b><small>Hospital services</small></span>
+            </div>
+            <div class="sys-node">
+              <span class="sys-ico"><mat-icon svgIcon="database" /></span>
+              <span><b>PostgreSQL</b><small>Clinical data</small></span>
+            </div>
+          </div>
+          <figcaption>Simplified view of the module and the systems around it.</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <p class="gh-line" appReveal>
+      <mat-icon svgIcon="github" />
+      <span>
+        Code, experiments and side projects are on
+        <a href="https://github.com/achraftaffah" target="_blank" rel="noopener">github.com/achraftaffah</a>.
+      </span>
+      <a class="link-arrow" href="https://github.com/achraftaffah" target="_blank" rel="noopener">
+        Browse GitHub
+        <mat-icon svgIcon="arrow-up-right" />
+      </a>
+    </p>
+  </div>
+</section>

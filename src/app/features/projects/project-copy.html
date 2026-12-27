@@ -1,0 +1,23 @@
+<div class="project-meta">
+  <span class="pill" [class.pill--brand]="featured()"><span class="dot"></span>{{ demo().label }}</span>
+  <span class="eyebrow">{{ category() }}</span>
+</div>
+<h3>{{ demo().title }}</h3>
+<p class="project-desc">{{ demo().description }}</p>
+<ul class="project-points">
+  @for (point of demo().points; track point) {
+    <li><mat-icon svgIcon="check" /><span>{{ point }}</span></li>
+  }
+</ul>
+<ul class="tag-list" aria-label="Built with">
+  @for (tag of demo().tags; track tag) {
+    <li>{{ tag }}</li>
+  }
+</ul>
+<div class="project-foot">
+  <button type="button" class="btn btn--primary" (click)="tryDemo.emit()">
+    <mat-icon svgIcon="play" />
+    Try the demo
+  </button>
+  <span class="project-note">{{ footnote() }}</span>
+</div>

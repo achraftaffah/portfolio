@@ -1,0 +1,523 @@
+<div class="pl-shell">
+  <header class="pl-top">
+    <div class="pl-title">
+      <span class="pl-mark" aria-hidden="true"><mat-icon svgIcon="terminal" /></span>
+      <div>
+        <b>Performance Lab</b>
+        <small>
+          <span class="pl-conn"><i></i>sandbox connected</span>
+          <span class="pl-dot" aria-hidden="true">·</span>
+          <span class="pl-schema">orders-db · PostgreSQL 16</span>
+        </small>
+      </div>
+    </div>
+
+    <div class="pl-top-right">
+      <span class="pl-top-chip pl-top-chip--incident">
+        <mat-icon svgIcon="activity" />
+        Incident #482
+      </span>
+      <span class="pl-top-chip">p95 budget <b>300 ms</b></span>
+      <button type="button" class="pl-icon-btn" (click)="reset()" aria-label="Reset lab" title="Reset lab">
+        <mat-icon svgIcon="rotate" />
+      </button>
+      <button type="button" class="pl-icon-btn pl-close" (click)="close()" aria-label="Close performance lab">
+        <mat-icon svgIcon="close" />
+      </button>
+    </div>
+  </header>
+
+  <div class="pl-body">
+    <aside class="pl-rail" aria-label="Incident and sandbox schema">
+      <div class="pl-incident">
+        <span class="pl-label">Incident #482</span>
+        <h2>Orders API is slow</h2>
+        <p>
+          Checkout dashboards flag the orders list: p95 is 1.8 s while CPU stays near idle. Traces point at the
+          database.
+        </p>
+        <dl class="pl-facts">
+          <div>
+            <dt>Endpoint</dt>
+            <dd><code>GET /api/v1/orders</code></dd>
+          </div>
+          <div>
+            <dt>Budget</dt>
+            <dd>300 ms p95</dd>
+          </div>
+          <div>
+            <dt>Page</dt>
+            <dd>100 orders / page</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="pl-tables">
+        <span class="pl-label">Sandbox schema</span>
+        <div class="pl-table">
+          <div class="pl-table-head">
+            <mat-icon svgIcon="database" />
+            <b>orders</b>
+            <small>500k rows</small>
+          </div>
+          <ul>
+            <li><code>id</code><span>bigint</span><em>PK</em></li>
+            <li><code>customer_id</code><span>bigint</span></li>
+            <li><code>status</code><span>varchar</span></li>
+            <li><code>total_cents</code><span>int</span></li>
+            <li><code>created_at</code><span>timestamptz</span></li>
+          </ul>
+        </div>
+        <div class="pl-table" [class.pl-table--changed]="indexCreated()">
+          <div class="pl-table-head">
+            <mat-icon svgIcon="database" />
+            <b>order_items</b>
+            <small>1.42M rows</small>
+          </div>
+          <ul>
+            <li><code>id</code><span>bigint</span><em>PK</em></li>
+            <li><code>order_id</code><span>bigint</span></li>
+            <li><code>product_id</code><span>bigint</span></li>
+            <li><code>qty</code><span>int</span></li>
+            <li><code>unit_price_cents</code><span>int</span></li>
+            <li class="pl-index"><mat-icon svgIcon="key" /><code>order_items_pkey (id)</code></li>
+            @if (indexCreated()) {
+              <li class="pl-index pl-index--new">
+                <mat-icon svgIcon="key" /><code>idx_order_items_order_id</code><em>new</em>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <p class="pl-rail-note">
+        <mat-icon svgIcon="info" />
+        Sandbox data generated in your browser. No server, no real customer records.
+      </p>
+    </aside>
+
+    <main class="pl-main">
+      <nav class="pl-steps" aria-label="Lab steps">
+        @for (s of stepMeta; track s.label; let i = $index) {
+          <button
+            type="button"
+            class="pl-step"
+            [class.is-current]="step() === i"
+            [class.is-done]="(i === 0 && ran()) || (i === 1 && hasExplain()) || (i === 2 && solved())"
+            [class.is-locked]="!canOpen(i)"
+            [disabled]="!canOpen(i)"
+            [attr.aria-current]="step() === i ? 'step' : null"
+            (click)="selectStep(i)"
+          >
+            <span class="pl-step-num">
+              @if (i === 0 && ran()) {
+                <mat-icon svgIcon="check" />
+              } @else if (i === 1 && hasExplain()) {
+                <mat-icon svgIcon="check" />
+              } @else if (i === 2 && solved()) {
+                <mat-icon svgIcon="check" />
+              } @else {
+                0{{ i + 1 }}
+              }
+            </span>
+            <span class="pl-step-txt">
+              <b>{{ s.label }}</b>
+              <small>{{ s.hint }}</small>
+            </span>
+            @if (!canOpen(i)) {
+              <mat-icon class="pl-step-lock" svgIcon="lock" />
+            }
+          </button>
+        }
+      </nav>
+
+      @switch (step()) {
+        @case (0) {
+          <section class="pl-pane" aria-label="Reproduce the incident">
+            <div class="pl-pane-head">
+              <span class="pl-label">01 · Reproduce</span>
+              <h3>Send the request, watch the SQL</h3>
+              <p>
+                Nothing is wrong with the app tier: CPU is idle. Replay the captured request and see where the
+                1,840 ms actually goes.
+              </p>
+            </div>
+
+            <div class="pl-request">
+              <span class="pl-verb">GET</span>
+              <code>/api/v1/orders?page=2&amp;size=100</code>
+              <button type="button" class="btn btn--primary btn--sm" [disabled]="running()" (click)="runRequest()">
+                @if (running()) {
+                  <span class="pl-spinner" aria-hidden="true"></span>
+                  Replaying request…
+                } @else {
+                  <mat-icon svgIcon="play" />
+                  Replay captured request
+                }
+              </button>
+            </div>
+
+            @if (running()) {
+              <div class="pl-empty" role="status">
+                <span class="pl-spinner pl-spinner--lg" aria-hidden="true"></span>
+                <b>Capturing SQL and timings…</b>
+                <p>Profiling one <code>GET /api/v1/orders?page=2&amp;size=100</code> call.</p>
+              </div>
+            } @else if (!ran()) {
+              <div class="pl-empty">
+                <mat-icon svgIcon="activity" />
+                <b>No trace yet</b>
+                <p>
+                  Replay the captured request to record every query, its time, and how much of the request the
+                  database owns.
+                </p>
+              </div>
+            } @else {
+              <div class="pl-metrics">
+                <div class="pl-metric pl-metric--bad">
+                  <span>p95 latency</span>
+                  <b>1,840<em>ms</em></b>
+                  <small>budget 300 ms</small>
+                </div>
+                <div class="pl-metric">
+                  <span>Queries</span>
+                  <b>101</b>
+                  <small>for one page</small>
+                </div>
+                <div class="pl-metric">
+                  <span>DB time</span>
+                  <b>97<em>%</em></b>
+                  <small>of the request</small>
+                </div>
+                <div class="pl-metric pl-metric--ok">
+                  <span>App CPU</span>
+                  <b>28<em>ms</em></b>
+                  <small>near idle</small>
+                </div>
+              </div>
+
+              <div class="pl-log">
+                <div class="pl-log-head">
+                  <span>SQL log</span>
+                  <span><b>101 queries</b> · 1,840 ms total</span>
+                </div>
+                <div class="pl-log-row">
+                  <span class="pl-log-num">01</span>
+                  <code>SELECT * FROM orders WHERE customer_id = $1 ORDER BY created_at DESC LIMIT 100</code>
+                  <span class="pl-log-ms">44 ms</span>
+                </div>
+                <button type="button" class="pl-log-row pl-log-row--hot" (click)="explainRepeated()">
+                  <span class="pl-log-num">02–101</span>
+                  <code>SELECT * FROM order_items WHERE order_id = $1 <em>×100</em></code>
+                  <span class="pl-log-action">
+                    <em>1,740 ms</em>
+                    Explain
+                    <mat-icon svgIcon="search" />
+                  </span>
+                </button>
+                <p class="pl-log-note">
+                  <mat-icon svgIcon="info" />
+                  The same statement runs once per order row with a different bind value. Pick it and read the
+                  planner's evidence.
+                </p>
+              </div>
+            }
+          </section>
+        }
+
+        @case (1) {
+          <section class="pl-pane" aria-label="Explain the query plan">
+            <div class="pl-pane-head">
+              <span class="pl-label">02 · Explain</span>
+              <h3>Read the plan before touching code</h3>
+              <p>
+                This is the statement behind queries 02–101. Run it through
+                <b>EXPLAIN (ANALYZE, BUFFERS)</b> and look at the node, the rows, and the buffers.
+              </p>
+            </div>
+
+            <div class="pl-query">
+              <span class="pl-label">Query ×100</span>
+              <code>
+                <span class="k">SELECT</span> * <span class="k">FROM</span> order_items
+                <span class="k">WHERE</span> order_id = <span class="s">$1</span>;
+              </code>
+            </div>
+
+            <div class="pl-code">
+              <div class="pl-code-head">
+                <span>EXPLAIN (ANALYZE, BUFFERS)</span>
+                <span class="pl-code-state" [class.is-ok]="indexCreated()">
+                  <i></i>{{ indexCreated() ? 'Index Scan' : 'Seq Scan' }}
+                </span>
+              </div>
+              <pre><code>@if (!indexCreated()) {
+<span class="k">EXPLAIN</span> (<span class="k">ANALYZE</span>, <span class="k">BUFFERS</span>)
+<span class="k">SELECT</span> * <span class="k">FROM</span> order_items <span class="k">WHERE</span> order_id = <span class="s">1042</span>;
+
+<span class="bad">Seq Scan</span> on order_items  (cost=0.00..39420.00 rows=100 width=64)
+  Filter: (order_id = 1042)
+  Rows Removed by Filter: 1,419,900
+  Buffers: shared read=8840
+Planning Time: 0.128 ms
+Execution Time: 17.6 ms
+} @else {
+<span class="k">EXPLAIN</span> (<span class="k">ANALYZE</span>, <span class="k">BUFFERS</span>)
+<span class="k">SELECT</span> * <span class="k">FROM</span> order_items <span class="k">WHERE</span> order_id = <span class="s">1042</span>;
+
+<span class="ok">Index Scan using idx_order_items_order_id</span> on order_items
+  (cost=0.43..184.20 rows=100 width=64)
+  Index Cond: (order_id = 1042)
+  Buffers: shared hit=6
+Planning Time: 0.094 ms
+Execution Time: 0.32 ms
+}</code></pre>
+            </div>
+
+            @if (!indexCreated()) {
+              <div class="pl-insight pl-insight--warn">
+                <mat-icon svgIcon="search" />
+                <div class="pl-insight-body">
+                  <b>A sequential scan over 1.42M rows — repeated for every order.</b>
+                  <p>
+                    There is no usable index on <code>order_items.order_id</code>, so each of the 100 lookups reads
+                    the whole table: 17.6 ms × 100 ≈ 1.76 s. That is one problem; the loop around it is another.
+                  </p>
+                  <button
+                    type="button"
+                    class="btn btn--primary btn--sm"
+                    [disabled]="buildingIndex()"
+                    (click)="createIndex()"
+                  >
+                    @if (buildingIndex()) {
+                      <span class="pl-spinner" aria-hidden="true"></span>
+                      Building index…
+                    } @else {
+                      <mat-icon svgIcon="key" />
+                      Create index on order_items(order_id)
+                    }
+                  </button>
+                </div>
+              </div>
+            } @else {
+              <div class="pl-insight pl-insight--ok">
+                <mat-icon svgIcon="circle-check" />
+                <div class="pl-insight-body">
+                  <b>Index Scan: 17.6 ms → 0.32 ms per lookup.</b>
+                  <p>
+                    The plan flips to <code>idx_order_items_order_id</code>. But the endpoint still calls this
+                    100 times: 100 fast lookups plus 100 round trips. A fast query repeated 100 times is still
+                    N+1.
+                  </p>
+                  <small>Index exists for this session · the sandbox updates the plan instantly.</small>
+                </div>
+              </div>
+            }
+
+            <div class="pl-pane-actions">
+              <span class="pl-cost">Query cost share <b>~96%</b> of the request</span>
+              <button type="button" class="btn btn--primary btn--sm" (click)="goFix()">
+                Go to fix
+                <mat-icon svgIcon="arrow-right" />
+              </button>
+            </div>
+          </section>
+        }
+
+        @case (2) {
+          <section class="pl-pane" aria-label="Fix and verify the incident">
+            <div class="pl-pane-head">
+              <span class="pl-label">03 · Fix &amp; verify</span>
+              <h3>Change two levers, prove the gain</h3>
+              <p>
+                Apply either fix on its own — the benchmark will tell you whether it is enough to get under
+                300 ms p95 under the same 100-order page.
+              </p>
+            </div>
+
+            <div class="pl-fix-grid">
+              <article class="pl-fix-card" [class.is-done]="indexCreated()">
+                <div class="pl-fix-head">
+                  <span class="pl-fix-letter">A</span>
+                  <b>Index the foreign key</b>
+                  <span class="pl-tag" [class.pl-tag--ok]="indexCreated()" [class.pl-tag--warn]="!indexCreated()">
+                    {{ indexCreated() ? 'Created' : 'Missing' }}
+                  </span>
+                </div>
+                <p>
+                  <code>order_items.order_id</code> has no index, so joins and <code>IN</code> lookups fall back to
+                  scanning 1.42M rows.
+                </p>
+                <pre class="pl-ddl">CREATE INDEX CONCURRENTLY idx_order_items_order_id
+  ON order_items (order_id);</pre>
+                @if (!indexCreated()) {
+                  <button
+                    type="button"
+                    class="btn btn--ghost btn--sm"
+                    [disabled]="buildingIndex() || benchmarking()"
+                    (click)="createIndex()"
+                  >
+                    @if (buildingIndex()) {
+                      <span class="pl-spinner" aria-hidden="true"></span>
+                      Building index…
+                    } @else {
+                      <mat-icon svgIcon="key" />
+                      Run DDL
+                    }
+                  </button>
+                } @else {
+                  <span class="pl-fix-ok"><mat-icon svgIcon="check" /> Ready · idx_order_items_order_id</span>
+                }
+              </article>
+
+              <article class="pl-fix-card" [class.is-done]="strategy() !== 'lazy'">
+                <div class="pl-fix-head">
+                  <span class="pl-fix-letter">B</span>
+                  <b>Replace the N+1 pattern</b>
+                  <span
+                    class="pl-tag"
+                    [class.pl-tag--ok]="strategy() !== 'lazy'"
+                    [class.pl-tag--warn]="strategy() === 'lazy'"
+                  >
+                    {{ strategyLabel() }}
+                  </span>
+                </div>
+                <p>Pick how the repository loads items for the 100 orders on the page.</p>
+                <div class="pl-strategy" role="group" aria-label="Item loading strategy">
+                  @for (option of strategyOptions; track option.id) {
+                    <button
+                      type="button"
+                      class="pl-strat"
+                      [class.is-on]="strategy() === option.id"
+                      [attr.aria-pressed]="strategy() === option.id"
+                      [disabled]="benchmarking() || buildingIndex()"
+                      (click)="setStrategy(option.id)"
+                    >
+                      {{ option.label }}
+                    </button>
+                  }
+                </div>
+                <pre class="pl-ddl pl-ddl--code">@switch (strategy()) {
+                  @case ('join') {
+<span class="c">// One query: page + items together</span>
+<span class="k">&#64;Query</span>(<span class="s">"select distinct o from Order o</span>
+<span class="s">       join fetch o.items</span>
+<span class="s">       where o.customerId = :id"</span>)
+List&lt;Order&gt; findPage(<span class="k">Long</span> id);
+                  }
+                  @case ('batch') {
+<span class="c">// One extra IN query for all 100 orders</span>
+<span class="k">&#64;BatchSize</span>(size = 100)
+<span class="k">&#64;OneToMany</span>(mappedBy = <span class="s">"order"</span>)
+List&lt;OrderItem&gt; items;
+                  }
+                  @default {
+<span class="c">// Current: 1 page query + 1 items query per order</span>
+List&lt;Order&gt; page = repo.findPage(id, pageable);
+page.forEach(o -&gt; o.getItems().size()); <span class="bad">// ×100</span>
+                  }
+                }</pre>
+              </article>
+            </div>
+
+            <div class="pl-verify">
+              <div class="pl-verify-head">
+                <div>
+                  <span class="pl-label">Verify</span>
+                  <h4>Re-run the same load test</h4>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn--primary btn--sm"
+                  [disabled]="benchmarking() || buildingIndex()"
+                  (click)="runBenchmark()"
+                >
+                  @if (benchmarking()) {
+                    <span class="pl-spinner" aria-hidden="true"></span>
+                    Benchmarking…
+                  } @else {
+                    <mat-icon svgIcon="play" />
+                    Run benchmark
+                  }
+                </button>
+              </div>
+
+              @if (benchmarking()) {
+                <div class="pl-verify-empty" role="status">
+                  <span class="pl-spinner" aria-hidden="true"></span>
+                  Replaying the 100-order page against the sandbox…
+                </div>
+              } @else {
+                @if (result(); as res) {
+                  <div #resultBox class="pl-result" aria-live="polite">
+                    <div class="pl-verdict-row">
+                      <span class="pl-verdict-pill" [class.is-pass]="res.verdict === 'pass'">
+                        <mat-icon [svgIcon]="res.verdict === 'pass' ? 'circle-check' : 'circle-x'" />
+                        {{ res.verdict === 'pass' ? 'Under budget' : 'Over budget' }}
+                      </span>
+                      <b class="pl-verdict-headline">{{ res.headline }}</b>
+                    </div>
+                    <p class="pl-verdict-note">{{ res.note }}</p>
+
+                    <div class="pl-compare">
+                      <div class="pl-compare-card">
+                        <span>Before · baseline</span>
+                        <b>{{ formatMs(baseline.p95) }}</b>
+                        <small>{{ baseline.queries }} queries · {{ baseline.dbPct }}% DB time</small>
+                      </div>
+                      <mat-icon class="pl-compare-arrow" svgIcon="arrow-right" />
+                      <div class="pl-compare-card" [class.is-pass]="res.verdict === 'pass'" [class.is-fail]="res.verdict === 'fail'">
+                        <span>After · this run</span>
+                        <b>{{ formatMs(res.p95) }}</b>
+                        <small>{{ res.queries }} queries · {{ res.dbPct }}% DB time</small>
+                      </div>
+                    </div>
+
+                    <div class="pl-meter" aria-hidden="true">
+                      <div class="pl-meter-row">
+                        <span>Baseline</span>
+                        <div class="pl-meter-track"><i class="pl-meter-base"></i></div>
+                        <b>{{ formatMs(baseline.p95) }}</b>
+                      </div>
+                      <div class="pl-meter-row">
+                        <span>Now</span>
+                        <div class="pl-meter-track">
+                          <i
+                            class="pl-meter-now"
+                            [class.is-pass]="res.verdict === 'pass'"
+                            [style.width.%]="meterPct(res.p95)"
+                          ></i>
+                          <em></em>
+                        </div>
+                        <b>{{ formatMs(res.p95) }}</b>
+                      </div>
+                    </div>
+                    <p class="pl-meter-legend"><i></i> marker = 300 ms budget</p>
+
+                    @if (res.verdict === 'pass') {
+                      <div class="pl-success">
+                        <mat-icon svgIcon="award" />
+                        <div>
+                          <b>Lab solved — under the 300 ms budget.</b>
+                          <p>
+                            Measure first, confirm the bottleneck in the plan, fix the round trips and the missing
+                            index, then rerun the same test to prove the gain.
+                          </p>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                } @else {
+                  <p class="pl-verify-empty">
+                    <mat-icon svgIcon="info" />
+                    Apply a fix, then run the benchmark against the same 100-order page.
+                  </p>
+                }
+              }
+            </div>
+          </section>
+        }
+      }
+    </main>
+  </div>
+</div>

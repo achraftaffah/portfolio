@@ -1,0 +1,203 @@
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="contact-panel" appReveal>
+      <div class="contact-intro">
+        <p class="kicker">06 · Contact</p>
+        <h2 id="contact-title">Let’s build something reliable.</h2>
+        <p class="contact-sub">
+          I’m open to backend roles in Java and Spring Boot. Send a message and I usually reply within two working days.
+        </p>
+
+        <p class="contact-avail">
+          <span class="dot dot--live"></span>
+          Open to backend roles · Remote or Casablanca
+        </p>
+
+        <ul class="contact-list" aria-label="Contact details">
+          @for (link of links; track link.label) {
+            @let isCopied = copied() === link.label;
+            <li>
+              <span class="contact-ico" aria-hidden="true"><mat-icon [svgIcon]="link.icon" /></span>
+              <span class="contact-meta">
+                <small>{{ link.label }}</small>
+                <a
+                  [href]="link.href"
+                  [attr.target]="link.href.startsWith('http') ? '_blank' : null"
+                  [attr.rel]="link.href.startsWith('http') ? 'noopener' : null"
+                >
+                  @if (link.emailDomain) {
+                    <span>{{ link.emailLocal }}</span><wbr /><span>{{ link.emailDomain }}</span>
+                  } @else {
+                    <span>{{ link.value }}</span>
+                  }
+                </a>
+              </span>
+              <button
+                type="button"
+                class="contact-copy"
+                [class.copied]="isCopied"
+                (click)="copy(link)"
+                [attr.aria-label]="isCopied ? 'Copied' : copyLabel(link)"
+              >
+                <mat-icon [svgIcon]="isCopied ? 'check' : 'copy'" aria-hidden="true" />
+              </button>
+            </li>
+          }
+        </ul>
+
+        <p class="contact-meta-line">
+          <mat-icon svgIcon="clock" aria-hidden="true" />
+          Casablanca, Morocco (GMT+1) · Arabic, French, English
+        </p>
+      </div>
+
+      <div class="contact-card">
+        @if (done()) {
+          <div #successEl class="form-done" tabindex="-1" role="status" aria-live="polite">
+            <span class="done-check" aria-hidden="true"><mat-icon svgIcon="check" /></span>
+            <h3>Thanks, {{ firstName() }}. Your message is on its way.</h3>
+            <p>I’ll reply to the email you provided, usually within two working days.</p>
+            <button type="button" class="btn btn-again" (click)="again()">
+              <mat-icon svgIcon="rotate" />
+              Send another message
+            </button>
+          </div>
+        } @else {
+          <header class="form-head">
+            <div class="form-title-row">
+              <h3>Send a message</h3>
+              <span class="form-badge"><span class="dot dot--live"></span>Open to roles</span>
+            </div>
+            <p>Tell me about the role, team or problem you have in mind.</p>
+          </header>
+
+          <form class="contact-form" novalidate (submit)="submit($event)">
+            <p class="hp-field" aria-hidden="true">
+              <label>Leave this empty <input name="_honey" type="text" tabindex="-1" autocomplete="off" (input)="onText('honeypot', $event)" /></label>
+            </p>
+
+            <div class="form-row">
+              <div class="field" [class.invalid]="!!nameError()">
+                <label for="f-name">Full name <i aria-hidden="true">*</i></label>
+                <input
+                  #nameInput
+                  id="f-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Your full name"
+                  required
+                  maxlength="120"
+                  [value]="name()"
+                  [attr.aria-invalid]="nameError() ? 'true' : null"
+                  [attr.aria-describedby]="nameError() ? 'e-name' : null"
+                  (input)="onText('name', $event)"
+                  (blur)="onBlur('name')"
+                />
+                <p class="field-err" id="e-name">{{ nameError() }}</p>
+              </div>
+
+              <div class="field" [class.invalid]="!!emailError()">
+                <label for="f-email">Work email <i aria-hidden="true">*</i></label>
+                <input
+                  #emailInput
+                  id="f-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="you@company.com"
+                  required
+                  maxlength="200"
+                  [value]="email()"
+                  [attr.aria-invalid]="emailError() ? 'true' : null"
+                  [attr.aria-describedby]="emailError() ? 'e-email' : null"
+                  (input)="onText('email', $event)"
+                  (blur)="onBlur('email')"
+                />
+                <p class="field-err" id="e-email">{{ emailError() }}</p>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="f-company">Company</label>
+                <input
+                  id="f-company"
+                  name="company"
+                  type="text"
+                  autocomplete="organization"
+                  placeholder="Optional"
+                  maxlength="120"
+                  [value]="company()"
+                  (input)="onText('company', $event)"
+                />
+              </div>
+
+              <div class="field">
+                <label for="f-reason">Reason</label>
+                <div class="select-wrap">
+                  <select id="f-reason" name="reason" (change)="onReason($event)">
+                    @for (option of reasons; track option) {
+                      <option [value]="option" [selected]="option === reason()">{{ option }}</option>
+                    }
+                  </select>
+                  <mat-icon svgIcon="chevron-down" aria-hidden="true" />
+                </div>
+              </div>
+            </div>
+
+            <div class="field field--message" [class.invalid]="!!messageError()">
+              <label for="f-msg">Message <i aria-hidden="true">*</i></label>
+              <textarea
+                #messageInput
+                id="f-msg"
+                name="message"
+                rows="5"
+                placeholder="Role, team, stack and how I can help"
+                required
+                [attr.minlength]="minMessage"
+                [attr.maxlength]="maxMessage"
+                [value]="message()"
+                [attr.aria-invalid]="messageError() ? 'true' : null"
+                [attr.aria-describedby]="messageError() ? 'e-msg' : 'msg-count'"
+                (input)="onText('message', $event)"
+                (blur)="onBlur('message')"
+              ></textarea>
+              <div class="field-foot">
+                <p class="field-err" id="e-msg">{{ messageError() }}</p>
+                <span class="msg-count" id="msg-count" [class.near]="message().length > 3800" aria-live="off">
+                  {{ message().length }} / {{ maxMessage }}
+                </span>
+              </div>
+            </div>
+
+            @if (failed()) {
+              <div #errorEl class="form-alert" role="alert" tabindex="-1">
+                <mat-icon svgIcon="info" aria-hidden="true" />
+                <p>
+                  Your message couldn’t be sent. Please try again, or email me directly at
+                  <a [href]="'mailto:' + person.email">{{ person.email }}</a>.
+                </p>
+              </div>
+            }
+
+            <div class="form-foot">
+              <button type="submit" class="btn contact-submit" [disabled]="sending()">
+                @if (sending()) {
+                  <span class="btn-spin" aria-hidden="true"></span>
+                  Sending…
+                } @else {
+                  <mat-icon svgIcon="send" />
+                  Send message
+                }
+              </button>
+              <p class="form-note">
+                Your details go straight to my inbox and are only used to reply to you.
+              </p>
+            </div>
+          </form>
+        }
+      </div>
+    </div>
+  </div>
+</section>

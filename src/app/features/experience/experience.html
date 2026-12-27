@@ -1,0 +1,82 @@
+<section class="section section--alt experience" id="experience" aria-labelledby="exp-title">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <p class="kicker">02 · Experience</p>
+      <h2 id="exp-title">Where I’ve shipped</h2>
+      <p class="sub">
+        Five positions across healthcare, banking, messaging and transport — from first internship to
+        <b>technical ownership</b> of a clinical module.
+      </p>
+    </div>
+
+    <ol class="timeline">
+      @for (job of jobs; track job.company + job.period; let i = $index) {
+        @let open = expandedJob() === i;
+        <li class="job" [class.job--current]="job.current" appReveal [delay]="i * 70">
+          <div class="job-aside">
+            <span class="job-index">0{{ i + 1 }}</span>
+            <div class="job-when">
+              <b>{{ job.period }}</b>
+              <span><mat-icon svgIcon="map-pin" />{{ job.location }}</span>
+            </div>
+            @if (job.current) {
+              <span class="pill pill--brand job-current"><span class="dot dot--live"></span>Current</span>
+            }
+          </div>
+
+          <article class="job-card">
+            <header class="job-head">
+              <span class="job-logo" aria-hidden="true"><mat-icon [svgIcon]="job.icon" /></span>
+              <div>
+                <h3>{{ job.role }}</h3>
+                <p class="job-org"><b>{{ job.company }}</b><span>· {{ job.context }}</span></p>
+              </div>
+            </header>
+
+            @if (job.summary) {
+              <p class="job-summary">{{ job.summary }}</p>
+            }
+
+            @if (job.highlights.length) {
+              <ul class="job-points">
+                @for (highlight of job.highlights; track highlight[0]) {
+                  <li><b>{{ highlight[0] }}:</b> {{ highlight[1] }}</li>
+                }
+              </ul>
+            }
+
+            @if (job.more; as more) {
+              <div class="job-more" [class.open]="open">
+                <button
+                  type="button"
+                  class="job-more-btn"
+                  [attr.aria-expanded]="open"
+                  [attr.aria-controls]="'more-' + i"
+                  (click)="toggleMore(i)"
+                >
+                  <span>{{ open ? 'Show fewer highlights' : 'Show ' + more.length + ' more highlights' }}</span>
+                  <mat-icon svgIcon="chevron-down" />
+                </button>
+                <div class="job-more-panel" [id]="'more-' + i" [attr.inert]="open ? null : ''">
+                  <div class="job-more-inner">
+                    <ul class="job-points job-points--more">
+                      @for (highlight of more; track highlight[0]) {
+                        <li><b>{{ highlight[0] }}:</b> {{ highlight[1] }}</li>
+                      }
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            }
+
+            <ul class="tag-list job-tags" aria-label="Tools and technologies">
+              @for (tag of job.tags; track tag) {
+                <li>{{ tag }}</li>
+              }
+            </ul>
+          </article>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

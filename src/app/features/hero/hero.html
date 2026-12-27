@@ -1,0 +1,109 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow--a" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow--b" aria-hidden="true"></div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-profile">
+        <img class="avatar" [src]="person.portrait" [alt]="'Portrait of ' + person.name" width="52" height="52" />
+        <div class="who">
+          <strong>{{ person.name }}</strong>
+          <span>{{ person.location }} · {{ person.timezone }}</span>
+        </div>
+        <span class="availability"><i class="dot dot--live"></i>Open to backend roles</span>
+      </div>
+
+      <h1 id="hero-title">
+        Backend engineer building <span class="hl">Java&nbsp;&amp;&nbsp;Spring&nbsp;Boot</span> microservices that hold up under load.
+      </h1>
+
+      <p class="lead">
+        Nearly 3 years on critical, high-volume systems in healthcare, banking and messaging. Technical owner of the
+        radiotherapy module in a multi-facility hospital information system.
+      </p>
+
+      <div class="hero-cta">
+        <a class="btn btn--primary btn--lg" href="#projects">
+          See project demos
+          <mat-icon svgIcon="arrow-down" />
+        </a>
+        <a class="btn hero-ghost btn--lg" [href]="person.cv" target="_blank" rel="noopener">
+          <mat-icon svgIcon="download" />
+          Download CV
+        </a>
+      </div>
+
+      <dl class="hero-stats">
+        <div>
+          <dt>3 yrs</dt>
+          <dd>hands-on backend engineering</dd>
+        </div>
+        <div>
+          <dt>HIS v2</dt>
+          <dd>technical owner · radiotherapy</dd>
+        </div>
+        <div>
+          <dt>5</dt>
+          <dd>roles across 4 industries</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="hero-visual" aria-label="Java and Spring Boot code samples">
+      <div class="ide-window">
+        <div class="ide-top">
+          <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="ide-tabs" role="tablist" aria-label="Source files">
+            @for (file of files; track file.name; let i = $index) {
+              <button
+                type="button"
+                role="tab"
+                [attr.aria-selected]="active() === i"
+                [tabIndex]="active() === i ? 0 : -1"
+                (click)="select(i)"
+                (keydown)="onTabKeydown($event, i)"
+              >
+                {{ file.name }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="ide-body" role="tabpanel" [attr.aria-label]="activeFile().name">
+          <pre class="ide-code"><code>@for (line of activeFile().lines; track active() + '-' + $index) {<span class="ln" [style.animation-delay.ms]="$index * 16" [innerHTML]="line || '&nbsp;'"></span>}</code></pre>
+        </div>
+
+        <div class="ide-status">
+          <span class="ide-status-text"><i class="status-dot" aria-hidden="true"></i>{{ activeFile().status }}</span>
+          <span class="ide-meta">UTF-8 · Java 21</span>
+        </div>
+      </div>
+
+      <div class="float-card float-card--health" aria-hidden="true">
+        <span class="float-icon float-icon--lime"><mat-icon svgIcon="shield" /></span>
+        <span>
+          <strong>4 / 4 components UP</strong>
+          <small>db · kafka · keycloak · disk</small>
+        </span>
+      </div>
+
+      <div class="float-card float-card--event" aria-hidden="true">
+        <span class="float-icon float-icon--green"><mat-icon svgIcon="zap" /></span>
+        <span>
+          <strong>Idempotent transfers</strong>
+          <small>&#64;Transactional → Kafka event</small>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stack-marquee" aria-label="Core technologies">
+    <div class="marquee-track">
+      @for (item of marquee; track $index) {
+        <span class="mq-item">{{ item }}</span>
+        <span class="mq-star" aria-hidden="true">✦</span>
+      }
+    </div>
+  </div>
+</section>

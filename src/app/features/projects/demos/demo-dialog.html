@@ -1,0 +1,89 @@
+<div class="demo-shell">
+  <button type="button" mat-icon-button class="demo-close" (click)="close()" aria-label="Close demo">
+    <mat-icon svgIcon="close" />
+  </button>
+
+  <section class="demo-stage-wrap" aria-label="Interactive demo">
+    <div class="demo-topbar">
+      <div class="demo-crumb">
+        <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <b>{{ meta().brand }}</b>
+        <span class="sep">/</span>
+        <span>{{ screenLabel() }}</span>
+      </div>
+      <span class="demo-sim">Simulated · sample data</span>
+    </div>
+
+    <div class="demo-frame">
+      @for (round of [resetRound()]; track round) {
+        @switch (demoId()) {
+          @case ('patients') {
+            <app-patients-demo (screenChange)="onScreen($event)" />
+          }
+          @case ('enset') {
+            <app-enset-demo (screenChange)="onScreen($event)" />
+          }
+          @case ('academy') {
+            <app-academy-demo (screenChange)="onScreen($event)" />
+          }
+        }
+      }
+    </div>
+
+    <div class="demo-screens" role="group" aria-label="Demo screens">
+      @for (s of screens(); track s.id; let i = $index) {
+        <button type="button" [class.active]="screenId() === s.id" [attr.aria-pressed]="screenId() === s.id" (click)="goScreen(s.id)">
+          <span class="demo-thumb" [class]="'demo-thumb demo-thumb--' + demoId() + ' demo-thumb--' + demoId() + '-' + i" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span class="demo-screen-label"><b>0{{ i + 1 }}</b>{{ s.label }}</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <aside class="demo-side">
+    <div class="demo-side-top">
+      <span class="pill pill--brand"><span class="dot"></span>Interactive demo</span>
+    </div>
+
+    <h2>{{ meta().title }}</h2>
+    <p class="demo-desc">{{ meta().description }}</p>
+
+    <div class="demo-try">
+      <b><mat-icon svgIcon="sparkles" /> Try this</b>
+      <p aria-live="polite">{{ hint() }}</p>
+    </div>
+
+    <ul class="demo-points">
+      @for (point of meta().points; track point) {
+        <li>
+          <mat-icon svgIcon="check" />
+          <span>{{ point }}</span>
+        </li>
+      }
+    </ul>
+
+    <ul class="tag-list demo-tags" aria-label="Built with">
+      @for (tag of meta().tags; track tag) {
+        <li>{{ tag }}</li>
+      }
+    </ul>
+
+    <p class="demo-note">
+      <mat-icon svgIcon="info" />
+      <span>A simulated interface with sample data, made for this portfolio. Nothing is sent anywhere.</span>
+    </p>
+
+    <div class="demo-actions">
+      <button type="button" class="btn btn--primary btn--sm" (click)="next()">
+        Next project
+        <mat-icon svgIcon="arrow-right" />
+      </button>
+      <button type="button" class="btn btn--ghost btn--sm" (click)="reset()">
+        <mat-icon svgIcon="rotate" />
+        Start over
+      </button>
+    </div>
+  </aside>
+</div>

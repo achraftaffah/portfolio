@@ -1,0 +1,68 @@
+<section class="section section--alt skills" id="skills" aria-labelledby="skills-title">
+  <div class="container">
+    <div class="section-head section-head--row" appReveal>
+      <div>
+        <p class="kicker">04 · Toolkit</p>
+        <h2 id="skills-title">Skills &amp; stack</h2>
+        <p class="sub">
+          Backend first, from the database to the deployment. A full list of the <b>{{ total }} tools and methods</b>
+          I use, grouped by area.
+        </p>
+      </div>
+
+      <label class="skills-search">
+        <mat-icon svgIcon="search" aria-hidden="true" />
+        <span class="demo-sr">Filter skills</span>
+        <input
+          #searchInput
+          type="search"
+          placeholder="Filter by name, e.g. Kafka or Spring"
+          autocomplete="off"
+          [value]="query()"
+          (input)="onSearch($event)"
+        />
+        @if (query()) {
+          <button type="button" class="search-clear" (click)="clear()" aria-label="Clear skill filter">
+            <mat-icon svgIcon="close" />
+          </button>
+        }
+        <span class="skills-count" aria-live="polite">{{ countLabel() }}</span>
+      </label>
+    </div>
+
+    <ol class="skills-list" appReveal [delay]="80">
+      @for (view of views(); track view.name) {
+        @if (!view.hidden) {
+          <li class="skill-row" [class.skill-row--core]="view.primary">
+            <div class="skill-meta">
+              <span class="skill-num" aria-hidden="true">{{ view.index }}</span>
+              <span class="skill-ico" aria-hidden="true"><mat-icon [svgIcon]="view.icon" /></span>
+              <div class="skill-title">
+                <h3>{{ view.name }}</h3>
+                <span class="skill-count">{{ view.items.length }} items</span>
+              </div>
+              @if (view.primary) {
+                <span class="skill-core">Core</span>
+              }
+            </div>
+
+            <ul class="skill-items" [attr.aria-label]="view.name + ' skills'">
+              @for (item of view.items; track item.name) {
+                <li [class.hit]="item.hit">{{ item.name }}</li>
+              }
+            </ul>
+          </li>
+        }
+      }
+    </ol>
+
+    @if (empty()) {
+      <div class="skills-empty" role="status">
+        <span class="skills-empty-ico" aria-hidden="true"><mat-icon svgIcon="search" /></span>
+        <h3>No skill matches “{{ query().trim() }}”.</h3>
+        <p>Try a broader term like “Spring”, “Cloud” or “SQL”.</p>
+        <button type="button" class="btn btn--ghost btn--sm" (click)="clear()">Clear filter</button>
+      </div>
+    }
+  </div>
+</section>
